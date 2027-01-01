@@ -236,6 +236,19 @@ def funding_flow(s):
     s.layout()
     s.touch_targets()
     s.shot("draft")
+    if s.width == 1440:
+        # Every width between the tested sizes too: one line for each site, and no heading over another.
+        for width in (1150, 1100, 1041, 1040, 960, 900, 881, 880, 820, 768, 701, 700, 620, 541, 540):
+            s.page.set_viewport_size({"width": width, "height": 850})
+            wrong = s.js("""[...document.querySelectorAll('#fundboard .fundgrid')].flatMap(g => {
+                const grid = g.getBoundingClientRect(), seen = [...g.children].filter(e => e.offsetWidth && (e.textContent.trim() || e.querySelector('svg')));
+                const ink = seen.map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [e.textContent.trim().slice(0, 14) || e.className, b.width ? b : e.getBoundingClientRect()]; });
+                const middle = b => (b.top + b.bottom) / 2, out = [];
+                for (const [name, b] of ink) if (Math.abs(middle(b) - middle(grid)) > 6 || b.right > grid.right + 1) out.push(name + ' is off its line');
+                for (let i = 1; i < ink.length; i++) if (ink[i][1].left < ink[i - 1][1].right) out.push(ink[i - 1][0] + ' touches ' + ink[i][0]);
+                return out; })""")
+            assert not wrong, f"The funding table at {width}px: {wrong[:6]}"
+        s.page.set_viewport_size({"width": s.width, "height": s.height})
     if not s.phone:
         rows = s.js("[...document.querySelectorAll('#fundboard .row')].filter(r => r.getBoundingClientRect().bottom <= innerHeight).length")
         action = s.js("document.querySelector('#grantslip [data-action=fundrun]').getBoundingClientRect().bottom <= innerHeight")

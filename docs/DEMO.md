@@ -52,7 +52,7 @@ Short answers Richard can give in his own words. Each one points at the file tha
 - Designed a leakage-controlled backtest (as-of data views, pre-committed boards and grant vectors, a sealed holdout that remains unopened) in JavaScript and Python, verified by an automated test suite and independent reconciliation scripts.
 - Replaced duplicated simulation code with a single ledger and a single comparison path after a review found a scorer that accepted incomplete data; wrote the failing regression tests first.
 
-Numbers to quote only as they appear in `docs/RESEARCH-NOTE.md`. Do not say "production", "users", "customers", "saved" or "deployed".
+Numbers to quote only as they appear in `docs/RESEARCH-NOTE.md`. Do not say "production", "users", "customers", or "saved".
 
 ## Screenshots
 

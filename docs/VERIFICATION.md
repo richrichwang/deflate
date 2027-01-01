@@ -268,6 +268,13 @@ Richard signed the three checks at a terminal and asked for the join to be run o
 - **A fault found by looking.** A longer name was tried first. On a phone it printed over "Start". The header test compared the links with each other and not with the name, so it would have passed. It now covers the name, the links and the help button on both pages; it failed first, and the phone header was rearranged.
 - **Acceptance after this change:** 32 of 32 steps pass: 403 JavaScript tests, 104 geography tests and the five browser tests. The screenshots in `docs/screenshots/` were retaken in that run, except number 11, which does not show the name.
 
+## The funding table on a tablet (January 1, 2027)
+
+- **The fault.** Between 701 and 1040 pixels wide the funding table had six cells and five columns. Two headings overlapped and each row's button fell to a second line. The browser tests visit 768 pixels and had not measured it.
+- **Test first.** The browser test now measures the table at fifteen widths from 540 to 1150 pixels: one line for each site, and no heading touching the next. It failed at 1040 before the change and passes at all fifteen after it.
+- **The change.** Beside the side panel, 881 to 1040 pixels, the table shows five columns and leaves out the typical day, which is still shown when a site is opened. From 701 to 880 all six fit.
+- **Acceptance after this change:** 32 of 32 steps pass: 403 JavaScript tests, 104 geography tests and the five browser tests.
+
 ## Not checked
 
 - Why the Challenge browser test failed once (see above). It may be a timing fault in the test or a rare fault in the grant box; neither was shown.

@@ -394,6 +394,15 @@ form .primary{margin-top:12px}
 @media(max-width:1040px){
  .grid{grid-template-columns:minmax(80px,1.2fr) minmax(90px,1.2fr) 1fr .9fr 36px}
  .earned{display:none}
+ /* Beside the side panel the funding table has room for five columns. */
+ .fundgrid{grid-template-columns:minmax(118px,1.2fr) minmax(64px,1fr) 104px 74px 36px}
+ .fundgrid .typ{display:none}
+}
+@media(min-width:701px) and (max-width:880px){
+ /* The side panel is gone, so all six fit again. */
+ .fundgrid{grid-template-columns:minmax(118px,1.2fr) minmax(64px,1fr) 104px 74px 94px 36px}
+ .fundgrid .typ{display:block}
+ .fundgrid.labels .typ{display:flex}
 }
 @media(max-width:880px){
  .layout{grid-template-columns:minmax(0,1fr)}
@@ -430,6 +439,7 @@ form .primary{margin-top:12px}
  .footnote{padding:12px}
  .daily{gap:1%}
  .toast{bottom:80px}
+ .fundgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) .9fr 40px}
  .fundgrid .l7,.fundgrid .typ{display:none}
  .d14 small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
  .sorted{display:none}.sortpick{display:inline-flex}

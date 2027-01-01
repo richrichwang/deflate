@@ -105,3 +105,5 @@ Concise, newest last. Times are UTC. Evidence folders named here are scratch fol
 - **Kept on purpose:** the browser save keys, so earlier progress still opens; dated reports and frozen records; the fingerprinted research code and the formats inside them; names inside the code such as `window.SignalLab`. This log is not rewritten.
 - **Test first:** `tests/name.test.js`. Three of its four checks failed before the change.
 - **Phone header rearranged:** a longer name, tried first, had covered "Start". The header test now includes the name. Acceptance 32 of 32; 403 JavaScript tests. Screenshots retaken.
+- **Funding table fixed on tablets** (701 to 1040 pixels): six cells had been laid out in five columns. The browser test now measures it at fifteen widths.
+- **Published** at Richard's request: the public repository `deflate` and a GitHub Pages site that serves `dist/` only. Before publishing, every screen was opened under the `/deflate/` path on a desktop and a phone size: no error, no failed file and no request to another host.

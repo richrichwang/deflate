@@ -2,6 +2,8 @@
 
 **How should a wireless network spend 100 HNT when traffic is uncertain and the token price can fall?** Deflate lets you make that decision in a minute, then shows what the records say: which grants kept the most traffic served, where, for how long and at what cost.
 
+**[Try it in your browser](https://richrichwang.github.io/deflate/)**. Nothing to install and no account. It replays past public records; no tokens move.
+
 Deflate was called Signal until January 2027. Dated reports, frozen records and the browser's save keys keep the old name, so results stay traceable and earlier progress still opens.
 
 [Status](docs/STATUS.md) · [Against the brief](docs/BENCHMARK.md) · [Research note](docs/RESEARCH-NOTE.md) · [Architecture](docs/ARCHITECTURE.md) · [What was verified](docs/VERIFICATION.md) · [Demo kit](docs/DEMO.md) · [Project brief](DEFLATE-MASTER.md) · [Data lab](pipeline/README.md) · [Python practice](practice/README.md)
