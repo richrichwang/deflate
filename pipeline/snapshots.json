@@ -1,0 +1,10 @@
+{
+  "hotspots.usage_stats": {
+    "id": "6210357366135942684",
+    "manifest_list": "s3://mobileoracles-mainnet/hotspots/usage_stats/metadata/snap-6210357366135942684-0-01a2b51f-af6e-7231-8a7b-ff1ceb6ea671.avro"
+  },
+  "rewards.data_transfer": {
+    "id": "8681267201839834964",
+    "manifest_list": "s3://mobileoracles-mainnet/rewards/data_transfer/metadata/snap-8681267201839834964-0-01a2b503-0a25-7223-a161-1c4876a53b13.avro"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Signal first historical study",
+  "version": "1.0",
+  "frozenOn": "2026-12-29",
+  "status": {
+    "realHistoryRead": "two pilot days only: 2026-09-07 and 2026-05-02",
+    "reportingGapStudyRunOnHistory": false,
+    "finalOutcomesOpened": false
+  },
+  "default": "equal",
+  "primary": {
+    "measure": "pooled incremental GB against equal shares over the 14 funded days",
+    "requires": "identical scheduled HNT in both arms",
+    "pairedBy": "decision date"
+  },
+  "alsoReported": [
+    "average board-level traffic share",
+    "worst period",
+    "outcome at the lowest price scenario",
+    "HNT actually paid",
+    "served GB per HNT paid",
+    "sites online on day 14 and site-days",
+    "survival after funding ends (day 21)",
+    "hindsight regret",
+    "the result with each evaluation date left out in turn"
+  ],
+  "priceScenarios": [2, 1.75, 1.5, 1],
+  "planningPrice": 2,
+  "missing": {"primary": "zero", "sensitivity": ["carry", "drop"]},
+  "evaluation": {
+    "decisions": ["2026-10-05", "2026-10-19", "2026-11-02", "2026-11-16", "2026-11-30"],
+    "window": 14,
+    "scoredThrough": "2026-12-13",
+    "followUp": 7,
+    "persistenceThrough": "2026-12-20",
+    "persistenceOverlapDays": 7,
+    "persistenceIndependent": ["2026-10-05", "2026-11-02", "2026-11-30"],
+    "conditions": [
+      "the source verifiably holds every day from the first lookback day to 2026-12-20",
+      "no outcome from 2026-10-05 onward has been downloaded or examined before the lock"
+    ]
+  },
+  "reportingGap": {
+    "threshold": 14,
+    "run": "consecutive calendar days, source verified on every one",
+    "zeroIsAReport": true,
+    "returnWithin": 28,
+    "followUp": "calendar",
+    "sensitivityThresholds": [7, 28],
+    "sensitivityFollowUp": "covered"
+  },
+  "limits": [
+    "Five evaluation periods cannot establish that one plan predicts better than another.",
+    "Results at actual prices and at fixed price scenarios are reported apart and never averaged together.",
+    "Grants here change nothing in the real world. No causal claim is made."
+  ]
+}

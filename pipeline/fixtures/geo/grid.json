@@ -1,0 +1,6 @@
+{"invented": true, "note": "INVENTED FIXTURE. Made up for pipeline/test_geo.py. Not Helium data, not a real place.", "table": "grid", "columns": ["cell", "block", "col", "row"], "rows": [
+["A1", "1", 0, 0],
+["A2", "1", 1, 0],
+["B1", "2", 0, 1],
+["B2", "2", 1, 1]
+]}

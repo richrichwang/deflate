@@ -1,0 +1,78 @@
+.price-frontier {
+  margin: 22px 0;
+  padding-top: 18px;
+  border-top: 1px solid #dcd8cc;
+  color: #181b18;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.price-frontier .pf-equal { --trace: #08634e }
+.price-frontier .pf-weighted { --trace: #7a5a9e }
+.price-frontier .pf-capped { --trace: #ae6112 }
+.price-frontier .pf-head, .price-frontier .pf-caption, .price-frontier .pf-key,
+.price-frontier .pf-x, .price-frontier .pf-y {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price-frontier .pf-head { flex-wrap: wrap; gap: 6px }
+.price-frontier .pf-head h3 { margin: 0; color: inherit; font-size: 17px }
+.price-frontier .pf-head span { color: #08634e; font-weight: 700 }
+.price-frontier .pf-key {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  color: #5d625b;
+  font-size: 12px;
+  margin: 10px 0 16px;
+}
+.price-frontier .pf-key span { display: inline-flex; align-items: center; gap: 6px }
+.price-frontier .pf-key i { width: 20px; border-top: 3px solid var(--trace) }
+.price-frontier .pf-key .pf-weighted i { border-top-style: dashed }
+.price-frontier .pf-key .pf-capped i { border-top-style: dotted }
+.price-frontier .pf-key .pf-current { font-weight: 700; color: var(--trace) }
+.price-frontier .pf-caption { margin: 10px 0 1px }
+.price-frontier .pf-row { margin: 0 8px 0 42px; position: relative }
+.price-frontier .pf-row svg { display: block; width: 100%; height: 92px; overflow: visible; fill: none }
+.price-frontier .pf-row path { vector-effect: non-scaling-stroke }
+.price-frontier .pf-row .pf-grid { stroke: #dcd8cc; stroke-width: 1px }
+.price-frontier .pf-row .pf-guide { stroke: #8a8f88; stroke-width: 1px; stroke-dasharray: 3 3 }
+.price-frontier .pf-row .pf-line {
+  stroke: var(--trace);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.price-frontier .pf-line.pf-weighted { stroke-dasharray: 7 6 }
+.price-frontier .pf-line.pf-capped { stroke-dasharray: .5 6; stroke-width: 3.5px }
+.price-frontier .pf-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--trace);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px var(--trace);
+}
+.price-frontier .pf-x, .price-frontier .pf-y {
+  font-size: 11px;
+  line-height: 1;
+  color: #5d625b;
+}
+.price-frontier .pf-y {
+  position: absolute;
+  flex-direction: column;
+  align-items: flex-end;
+  right: calc(100% + 9px);
+  top: calc(10% - 5.5px);
+  bottom: calc(10% - 5.5px);
+}
+.price-frontier .pf-x { margin: 2px 8px 0 42px }
+.price-frontier .pf-x span { width: 0; display: flex; justify-content: center; white-space: nowrap }
+.price-frontier .pf-explain { margin-top: 14px; line-height: 1.5 }
+.price-frontier .pf-explain div { margin-top: 4px; color: #5d625b; font-size: 12px }
+.price-frontier .pf-draft { --trace: #2b4acb }
+.price-frontier .pf-line.pf-draft { stroke-dasharray: 10 4 2 4 }
+.price-frontier .pf-key .pf-draft i { border-top-style: double }

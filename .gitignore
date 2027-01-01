@@ -1,0 +1,25 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+.openai/
+*.pem
+*.key
+
+# Private data, durable evaluation state and local review bundles
+/research/receipts/
+/REVIEW/
+/HANDOFF/
+*.salt
+*.parquet
+*.avro
+*.duckdb*
+*.zip
+*.pyarrow
+*.sqlite*
+*.geojson.private

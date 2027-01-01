@@ -1,0 +1,17 @@
+{
+ "invented": true,
+ "note": "INVENTED FIXTURE. Made up for pipeline/test_geo.py. Not Helium data, not a real place.",
+ "location_encoding": "abstract-cell",
+ "time_unit": "s",
+ "time_zone": "UTC",
+ "partition": "utc-day",
+ "trusted": [
+  "valid"
+ ],
+ "first_day": "2001-01-01",
+ "last_day": "2001-03-04",
+ "period": {
+  "first_day": "2001-02-12",
+  "last_day": "2001-02-19"
+ }
+}

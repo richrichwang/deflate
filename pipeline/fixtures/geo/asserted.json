@@ -1,0 +1,7 @@
+{"invented": true, "note": "INVENTED FIXTURE. Made up for pipeline/test_geo.py. Not Helium data, not a real place.", "table": "asserted", "columns": ["site", "asserted_cell", "asserted_at"], "rows": [
+["inv-fix-01", "A1.1", 978742800],
+["inv-fix-02", "B1.1", 978742800],
+["inv-fix-10", null, null],
+["inv-fix-11", "B2.1", null],
+["inv-fix-16", null, null]
+]}

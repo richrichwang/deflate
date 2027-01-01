@@ -1,0 +1,76 @@
+{
+  "pilot": "two days",
+  "days": [
+    "2026-09-07",
+    "2026-05-02"
+  ],
+  "snapshots": {
+    "hotspots.usage_stats": "6210357366135942684",
+    "rewards.data_transfer": "8681267201839834964"
+  },
+  "generation": "u6210357366135942684-r8681267201839834964",
+  "match": {
+    "day": "2026-09-07",
+    "state": "complete",
+    "same_snapshots": true,
+    "fields_compared": [
+      "reported",
+      "rewarded",
+      "both",
+      "usage_only",
+      "rewards_only",
+      "duplicate_reports",
+      "recorded_zero",
+      "different_byte_counts",
+      "total_bytes",
+      "total_bones",
+      "total_rewardable_bytes"
+    ],
+    "differences": [],
+    "lateness": {
+      "reports": 12099,
+      "within_a_day": 12099,
+      "one_to_three_days": 0,
+      "later": 0,
+      "latest_hours": 1.4
+    }
+  },
+  "suspect": {
+    "day": "2026-05-02",
+    "missing": "neither",
+    "usage_kept": true,
+    "reason": null,
+    "no_files_at_source": [],
+    "totals": {
+      "day": "2026-05-02",
+      "reported": 14914,
+      "with_traffic": 14648,
+      "rewarded": 14620,
+      "total_bytes": 114944230916303,
+      "total_bones": 1383261259025,
+      "median_price_raw": 88830774.0,
+      "recorded_zero": 266,
+      "duplicate_reports": 0,
+      "revised_reports": 0,
+      "total_rewardable_bytes": 111124144621490,
+      "both": 14589,
+      "usage_only": 325,
+      "rewards_only": 31,
+      "different_byte_counts": 11615
+    },
+    "lateness": {
+      "reports": 14914,
+      "within_a_day": 14914,
+      "one_to_three_days": 0,
+      "later": 0,
+      "latest_hours": 1.6
+    }
+  },
+  "measured": {
+    "seconds": 4.5,
+    "downloaded_bytes": 13421584,
+    "files": 4,
+    "disk_bytes": 6985023
+  },
+  "verdict": "the matched day reproduces the audit exactly"
+}

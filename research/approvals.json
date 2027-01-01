@@ -1,0 +1,5 @@
+{
+  "format": "signal-approvals-1",
+  "note": "Who approved which specification, and when. Empty: nothing is approved. An entry is {spec, actor, date}. Only Richard adds one, in a commit of its own.",
+  "approvals": []
+}

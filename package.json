@@ -1,0 +1,9 @@
+{
+  "name": "deflate",
+  "private": true,
+  "description": "Static Deflate app. This file pins the test files to CommonJS so a package.json in a parent folder cannot change how Node loads them.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

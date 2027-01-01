@@ -1,0 +1,230 @@
+{
+ "version": "2.1-draft",
+ "status": "DRAFT. Not approved. Not in force. Protocol 1.0 (research/protocol.json) is unchanged and stays the record of what was first frozen.",
+ "written": "2026-12-30",
+ "revised": "2026-12-30",
+ "changesSince2.0-draft": {
+  "dated": "2026-12-30",
+  "note": "Wording and custody only. No setting, date, method, price, tie rule or pin was changed, and no result was used to make these edits. 2.0-draft was never approved, and this file replaces it.",
+  "list": [
+   "Version label 2.0-draft becomes 2.1-draft. A report made under this draft names it, and never calls itself protocol 1.0.",
+   "Eligibility is stated exactly: a report visible for every day t-15 to t-2 AND more than zero bytes over those 14 days. 2.0-draft left out the second half. The code has always applied both (DEVIATIONS.md, D9).",
+   "The clock is stated exactly: the decision at 00:00 UTC on day t, 57 elapsed days including one buffer day, 56 verified usage days t-57 to t-2.",
+   "Source custody: the decoder of the sealed files now exists (pipeline/decode.py), built and tested on invented files only. A real panel must carry its custody record, and the run checks a receipt computed from it.",
+   "The specification checksum now also binds the Python steps, the price and comparison code and the files they load. The list is printed by node research/evaluate.js spec.",
+   "Recovery: the run record is reserved before the sealed files are decoded, the result is saved and checked before the run is marked complete, and a retry is found by its own dated link."
+  ]
+ },
+ "decidedBy": "Richard Wang, eleven decisions of 2026-12-30",
+ "basedOn": {
+  "protocol": "1.0",
+  "protocolSha": "c5784579e0a5ddb432170a346220217d5164a1166bdd21b892755ea436b55efd",
+  "deviations": "research/DEVIATIONS.md (D1 to D7)"
+ },
+ "description": "A reserved retrospective replay with an acquisition deviation. No claim is made that protocol 1.0 was followed.",
+ "disclosures": [
+  "Byte copies of the reserved days (2026-10-05 to 2026-12-20) have been on this computer since 2026-12-29, before any lock (D1).",
+  "File sizes for the reserved months were printed on 2026-12-29 (D2).",
+  "A checksum shows that a file is the same file. It does not show that nobody opened it.",
+  "The outcomes of the 2026-09-07 and 2026-09-21 decision dates were seen before any protocol (D3 and the first review). They are scored nowhere.",
+  "Development outcomes for fifteen dates (2026-02-09 to 2026-08-24) reached the person and the model that chose the method on 2026-12-30 (D5). Any change to the method after that date is made with those outcomes known and must be recorded as such."
+ ],
+ "clock": {
+  "decisionAt": "00:00 UTC on day t",
+  "buffer": 1,
+  "bufferDay": "t-1. It is never read: at 00:00 UTC on day t its reports are not yet all in",
+  "elapsedDaysRequired": "57 elapsed days before day t (t-57 to t-1): the one buffer day and the 56 usage days",
+  "verifiedUsageDays": "56, t-57 to t-2 inclusive. Every one must have a verified usage source",
+  "eligibilityWindow": "t-15 to t-2 inclusive, as known at the cutoff",
+  "lookback": "t-57 to t-2: the freshest eight weekday-aligned weeks",
+  "historyNeededDays": 57,
+  "forecast": "each target weekday uses the newest visible day with the same weekday: the first Monday uses the last visible Monday, the Sunday uses t-8",
+  "lateReports": "never moved backward. A report that had not arrived by the cutoff is not used, whatever day it is about",
+  "basis": "revised-history replay: arrival times are not publication times"
+ },
+ "eligibility": {
+  "rule": "a usage report visible at the cutoff for every one of the 14 days t-15 to t-2, AND more than zero bytes in total over those 14 days",
+  "allZero": "a site with 14 visible reports that add up to zero bytes is complete but not eligible",
+  "developmentPlanCounts": {
+   "unit": "site-dates over the 15 development dates",
+   "complete": 172905,
+   "eligible": 172464,
+   "completeAllZeroExcluded": 441,
+   "source": "research/reports/2026-12-30-development-plan.md and research/DEVIATIONS.md"
+  },
+  "missingReport": "an individual missing report and a day with no verified source are different things and are counted apart",
+  "verifiedLookback": "every one of the 56 lookback days must have a verified usage source, or the run is refused"
+ },
+ "boards": {
+  "perDate": 10,
+  "size": 20,
+  "disjoint": true,
+  "budgetHnt": 100,
+  "thinBoards": "kept. A board with k jointly complete past weeks (2 to 8) plans over all k x k ordered week pairs, each counted once with equal weight"
+ },
+ "methods": {
+  "candidate": "exact+topup",
+  "candidateLabel": "Flexible, every demand-week pair once, leftovers spread",
+  "baseline": "equal",
+  "references": [
+   "none (no grants)",
+   "hindsight (a bound, not a plan)"
+  ],
+  "developmentComparisonOnly": [
+   "robust+topup (200 random week-pair draws)"
+  ],
+  "provisionalDefault": "equal shares"
+ },
+ "money": {
+  "planningPrice": 2,
+  "cost": 1.25,
+  "reserve": 5,
+  "feePerGb": 0.1,
+  "label": "an explicitly hypothetical fixed-price model",
+  "secondaryPrice": 1,
+  "note": "Every recorded daily price in the development period is below 2 dollars and 176 of 303 are below 1 dollar. 1 dollar is not a worst case."
+ },
+ "primary": {
+  "measure": "pooled traffic served in the 14 funded days, candidate minus equal shares, in whole bytes, added over every board",
+  "dateWin": "a date is won on its own pooled bytes. A tie is not a win",
+  "scorer": "research/paired.js, the same on development days and on the reserved days"
+ },
+ "support": {
+  "appliesTo": "the five reserved dates only",
+  "tests": [
+   "complete prespecified paired data",
+   "pooled bytes above zero",
+   "at least four of five dates above zero",
+   "above zero without any one date",
+   "pooled carry result above zero"
+  ],
+  "labels": {
+   "pass": "supported on these five dates under these assumptions",
+   "fail": "not supported",
+   "invalid": "no verdict and no comparison: any invalid source, pair, setting, identity, check or carry figure"
+  }
+ },
+ "secondary": {
+  "day21": "secondary",
+  "nonOverlapping": [
+   "2026-10-05",
+   "2026-11-02",
+   "2026-11-30"
+  ],
+  "allFive": "shown, with the overlap labelled",
+  "missing": "a missing secondary figure stays missing",
+  "ties": "read under the written tie rules (E.TIES); a persistence-aware tie rule is a separate research question"
+ },
+ "dates": {
+  "reserved": [
+   "2026-10-05",
+   "2026-10-19",
+   "2026-11-02",
+   "2026-11-16",
+   "2026-11-30"
+  ],
+  "development": [
+   "2026-02-09",
+   "2026-02-23",
+   "2026-03-09",
+   "2026-03-23",
+   "2026-04-06",
+   "2026-04-20",
+   "2026-05-04",
+   "2026-05-18",
+   "2026-06-01",
+   "2026-06-15",
+   "2026-06-29",
+   "2026-07-13",
+   "2026-07-27",
+   "2026-08-10",
+   "2026-08-24"
+  ],
+  "excludedAsSeen": [
+   "2026-09-07",
+   "2026-09-21"
+  ],
+  "followUpTouchesSeen": [
+   "2026-08-24"
+  ],
+  "noReplacementDates": true
+ },
+ "gaps": {
+  "definition": {
+   "threshold": 14,
+   "compare": [
+    7,
+    28
+   ],
+   "returnWithin": 28,
+   "followUp": "calendar",
+   "pre": 28,
+   "groups": [
+    {
+     "name": "no traffic",
+     "below": 1e-12
+    },
+    {
+     "name": "under 1 GB a day",
+     "below": 1
+    },
+    {
+     "name": "1 to 12.5 GB a day",
+     "below": 12.5
+    },
+    {
+     "name": "12.5 GB a day or more",
+     "below": null
+    }
+   ],
+   "approved": true,
+   "approvedOn": "2026-12-29"
+  },
+  "developmentOnly": true,
+  "months": "a rate only for a month that could be watched to the end; otherwise incomplete, never zero",
+  "wording": "silence is not called a closure"
+ },
+ "identity": {
+  "fingerprint": "a0aa486f609b3ad5",
+  "created": "2026-12-30, once, before any development score",
+  "note": "the fingerprint of the private sampling salt. The salt itself is never written anywhere in this repository. The QA salt is a different one."
+ },
+ "source": {
+  "kind": "history",
+  "availability": "received",
+  "revisionsKept": false,
+  "format": "signal-panel-2",
+  "generation": "u6210357366135942684-r8681267201839834964",
+  "snapshots": {
+   "hotspots.usage_stats": "6210357366135942684",
+   "rewards.data_transfer": "8681267201839834964"
+  },
+  "manifest": 3,
+  "receipt": "035a998d6de897b4a0d2424046216b05fe9659065e4dc5f5e1d0c9498181ba8e"
+ },
+ "ties": {
+  "text": [
+   "Sites on a board are kept in the plain text order of their aliases. An alias comes from the private salt, so the order is fixed by the sample and by nothing in the traffic.",
+   "Boards for a date are drawn by a seeded shuffle of that date's eligible aliases, then cut into consecutive groups of twenty.",
+   "The solver takes the plan that serves the most forecast traffic. Among equal plans it takes the one that schedules the least HNT, then the one with the most sites online on day 14, then the one that gives the highest alias the least, then the next highest, and so on.",
+   "Leftover HNT is handed out one at a time to the site holding the least so far. Among equals the lowest alias goes first.",
+   "Equal shares splits the budget in whole HNT. A remainder goes to the largest fractions, lowest alias first.",
+   "A tie on the forecast is not a tie in what happens: two plans that tie on forecast traffic can serve different amounts in the 14 scored days and leave different numbers online on day 21. Every figure is \"under these tie rules\"."
+  ],
+  "digest": "8acba082c0e541fe28f82c123aa1953afb12954199c3b5a3e93337c0077fa9b4"
+ },
+ "custody": {
+  "contract": "signal-custody-1, set out in research/evaluate.js under \"source custody\"",
+  "decoder": "pipeline/decode.py. Built and tested on invented sealed files only. Never run on the real block",
+  "order": "approve, reserve the run record, decode under that record, run once",
+  "receipt": "computed by the run from the list of sealed files the decoder verified, and compared with the ledger checksum pinned below. A checksum a panel claims about itself is not read",
+  "rehearsal": "node research/rehearsal.js runs the whole chain on invented files in a temporary folder"
+ },
+ "approval": {
+  "record": "research/approvals.json",
+  "entry": "{spec, actor, date}, and for a retry {spec, actor, date, afterInterrupted}",
+  "empty": true,
+  "run": "research/confirm.js, once per specification, with a run record and a saved result",
+  "reservedDataGate": "pipeline/authorize.py"
+ }
+}

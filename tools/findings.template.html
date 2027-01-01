@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deflate · Findings</title>
+<meta name="theme-color" content="#f6f3ec">
+<meta name="description" content="What the Deflate development data shows and where the evidence ends: a simulated grant comparison, a daily network timeline and reporting-gap tables.">
+<link rel="icon" href="mark.svg">
+<style>
+/* The same tokens and fonts as style.css, copied so this page stands alone. Do not add colours here. */
+@font-face{font-family:DM;src:url(fonts/DMSans_400Regular.ttf)}@font-face{font-family:DM;src:url(fonts/DMSans_700Bold.ttf);font-weight:700}@font-face{font-family:Space;src:url(fonts/SpaceGrotesk_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f6f3ec;--box:#fffdf8;--line:#dcd8cc;--soft:#ece8dd;--ink:#181b18;--muted:#5d625b;--data:#8a8f88;
+ --accent:#0b5c47;--accent-dark:#08463a;--wash:#e6efe9;--mine:#2b4acb;--pos:#0b6b4f;--neg:#a8432b;
+ font-family:DM,system-ui,sans-serif;font-size:15px;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0}
+body{line-height:1.5;overflow-wrap:break-word}
+ol,ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{border:none;background:none;padding:0;cursor:pointer}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:#0b5c4755;text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+code{font:.87em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--mine);outline-offset:2px}
+.wrap{width:min(1200px,94%);margin:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--box);padding:8px 12px;z-index:9}
+.skip:focus{left:8px}
+
+/* Header: the same bar as the app */
+header{border-bottom:1px solid var(--line);background:var(--box)}
+.bar{display:flex;align-items:center;height:52px;gap:32px}
+.brand{display:flex;align-items:center;font:700 1.3rem Space,sans-serif;letter-spacing:-.5px;gap:8px;color:var(--ink);text-decoration:none}
+.brand img{width:24px;height:24px}
+header nav{display:flex;align-items:center;height:100%;gap:24px}
+header nav a{color:var(--muted);font-weight:700;display:grid;place-items:center;position:relative;height:100%;font-size:.93rem;text-decoration:none;white-space:nowrap}
+header nav a:hover{color:var(--accent)}
+header nav a[aria-current]{color:var(--ink)}
+header nav a[aria-current]:after{content:"";height:2px;background:var(--accent);position:absolute;left:0;right:0;bottom:-1px}
+
+/* Type */
+h1{font:700 clamp(1.75rem,4.3vw,3.05rem)/1.07 Space,sans-serif;letter-spacing:-.035em;text-wrap:balance;max-width:24ch;margin:10px 0 12px}
+h2{font:700 clamp(1.45rem,3vw,2.15rem)/1.12 Space,sans-serif;letter-spacing:-.03em;text-wrap:balance;max-width:26ch;margin:8px 0 12px}
+h3{font:700 1.07rem/1.3 DM,sans-serif;letter-spacing:-.01em}
+h4{font:700 .93rem/1.3 DM,sans-serif}
+p{max-width:68ch}
+.lede{font-size:1.07rem;color:var(--muted);max-width:62ch}
+.small,.note{font-size:.87rem;color:var(--muted)}
+.note{margin-top:12px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.2px}
+/* The evidence label. It names the body of evidence every time one appears. */
+.ev{font-size:.8rem;font-weight:700;color:var(--muted);border-left:3px solid var(--accent);padding:1px 0 1px 9px;max-width:none}
+.ev b{color:var(--ink);margin-right:6px}
+.num .f,.big .f,.n .f,h1 .f,h2 .f{white-space:nowrap}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none;padding-top:26px}
+.panel{background:var(--box);border:1px solid var(--line);border-radius:6px}
+.quiet{display:inline-flex;align-items:center;font-size:.9rem;border-radius:6px;min-height:40px;background:var(--box);border:1px solid var(--line);padding:6px 12px;font-weight:700}
+.quiet:hover{border-color:var(--accent);color:var(--accent)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+
+/* Unavailable state */
+.unavailable{padding:48px 0}
+.unavailable h1{max-width:none}
+.unavailable p{margin-top:12px}
+body:not(.ready) main,body:not(.ready) .foot{display:none}
+#linkNote{margin:18px 0 0;padding:12px 14px;border:1px solid var(--ink);border-radius:6px;background:var(--box);max-width:none}
+
+/* Segmented control, as in the app */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;padding:2px;gap:2px;background:var(--box);max-width:100%}
+.seg button{border-radius:4px;padding:6px 14px;color:var(--muted);font-weight:700;font-size:.9rem;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--box)}
+.viewbar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+.charttitle{font-weight:700;max-width:none}
+
+/* Signed bar rows: the comparison by date and the three follow-up figures */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.82rem;color:var(--muted);margin:6px 0 8px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:12px;background:var(--pos)}
+.sw.neg,.neg .amt{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1 1-1M-1 7 7-1M5 7 7 5' stroke='%23a8432b' stroke-width='1.7'/%3E%3C/svg%3E");box-shadow:inset 0 0 0 1.5px var(--neg)}
+.sw.mark{width:0;height:16px;border-left:2px solid var(--ink);background:none;margin:0 8px}
+.drow{color:var(--ink);display:grid;grid-template-columns:62px minmax(0,1fr) 92px;align-items:center;gap:10px;width:100%;min-height:36px;border-top:1px solid var(--soft);text-align:left;font-size:.9rem;padding:0 6px 0 8px}
+button.drow:hover{background:var(--box)}
+button.drow[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 var(--accent)}
+.drow.axis{min-height:24px;border-top:none;font-size:.78rem;color:var(--muted)}
+.ax{display:flex;justify-content:space-between}
+.ax span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.ax{position:relative}
+.rail{position:relative;height:22px;display:block}
+.rail:before{content:"";position:absolute;left:50%;top:-7px;bottom:-7px;border-left:1px solid var(--data)}
+.amt{position:absolute;top:4px;height:14px;background:var(--pos)}
+.tick{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink);margin-left:-1px}
+.val{text-align:right;font-weight:700;white-space:nowrap}
+.drow.pos .val{color:var(--pos)}.drow.neg .val{color:var(--neg)}
+.drow.out .val,.outnote{color:var(--muted);font-weight:400;font-style:italic}
+.drow.out .rail{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1 1-1M-1 7 7-1M5 7 7 5' stroke='%23dcd8cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+.drow.out .rail:before{display:none}
+.outnote{position:absolute;inset:0;display:grid;place-items:center;font-size:.82rem;white-space:nowrap}
+.outnote:before{content:"";position:absolute;inset:2px 10%;background:var(--bg);z-index:-1}
+.rail{z-index:0}
+.drow.static{grid-template-columns:170px minmax(0,1fr) 120px;min-height:48px}
+.drow.static .when b,.drow.static .when small{display:block}
+.drow.static .when small{color:var(--muted);font-size:.82rem}
+.drow.static.net{border-top:1px solid var(--ink)}
+.drow.static.axis{min-height:24px}
+
+/* The selected date */
+.detail{padding:16px 18px}
+.detail h3{font:700 1.3rem/1.2 Space,sans-serif;letter-spacing:-.02em;margin:2px 0 4px}
+.facts{margin:14px 0 6px;display:grid;gap:10px}
+.facts dt{font-size:.82rem;font-weight:700;color:var(--muted)}
+.facts dd b{font:700 1.45rem/1.2 Space,sans-serif;letter-spacing:-.02em}
+.facts .more{display:block;font-size:.82rem;color:var(--muted)}
+.striphead{font-size:.82rem;margin-top:14px}
+.strip{position:relative;height:16px;background:var(--soft);margin-top:6px;border-right:2px dashed var(--ink)}
+.strip .span{position:absolute;top:3px;bottom:3px;background:var(--data)}
+.strip .mean{position:absolute;top:-3px;bottom:-3px;border-left:2px solid var(--ink)}
+.stripaxis{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin:3px 0 6px}
+.callout{border-left:3px solid var(--ink);padding-left:10px;margin:10px 0;font-size:.93rem}
+
+/* Two results, the same size */
+.pair{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--ink);margin-top:30px}
+.res{padding:20px 24px 20px 0}
+.res+.res{padding-left:24px;border-left:1px solid var(--line)}
+.lab{font-weight:700}
+.big{font:700 clamp(2rem,5.2vw,3.5rem)/1.05 Space,sans-serif;letter-spacing:-.04em;margin:4px 0;white-space:nowrap}
+.big .u{font-size:.42em;letter-spacing:0}
+.sub{font-size:1.07rem}
+.set{font-size:.87rem;color:var(--muted);margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.three h3{margin-bottom:6px}
+.three p{color:var(--muted)}
+.three b{color:var(--ink)}
+/* The contents list. It sits after the first section, then stays at the top of the window
+   for the rest of the page and marks the section being read. One line, always: on a narrow
+   screen the line scrolls sideways inside itself and the page does not. */
+.toc{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:0 20px;margin:0;padding:0;min-height:44px;font-weight:700;font-size:.9rem;
+  background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);
+  overflow-x:auto;white-space:nowrap;scrollbar-width:none;overscroll-behavior-x:contain}
+.toc::-webkit-scrollbar{display:none}
+.toc span{color:var(--muted);font-weight:400;flex:none}
+.toc a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;border-top:2px solid transparent}
+.toc a:hover{color:var(--accent)}
+.toc a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+main>section{scroll-margin-top:52px}
+.toc+section{border-top:none}
+
+/* Tables with exact values */
+.tablewrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:6px;background:var(--box);margin-top:8px}
+.exact{border-collapse:collapse;width:100%;font-size:.87rem}
+.exact caption{text-align:left;padding:10px 12px;color:var(--muted);caption-side:top}
+/* The caption stays in view when a wide table is scrolled sideways. */
+.exact caption>span{display:block;position:sticky;left:12px;max-width:min(72ch,calc(100vw - 64px))}
+.exact th,.exact td{padding:7px 12px;border-top:1px solid var(--soft);text-align:left;vertical-align:top}
+.exact thead th{position:sticky;top:0;background:var(--soft);font-size:.8rem;border-top:none;vertical-align:bottom}
+.exact tbody th{font-weight:700;white-space:nowrap}
+.exact .num{text-align:right;white-space:nowrap}
+.exact thead th:not(:first-child){text-align:right}
+.exact thead th:last-child,.exact td:last-child:not(.num){text-align:left}
+/* A missing value is words on a hatched cell. A recorded zero is the digit 0 on a plain cell. */
+.exact .na{font-style:italic;color:var(--muted);text-align:right;white-space:nowrap;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1 1-1M-1 7 7-1M5 7 7 5' stroke='%23dcd8cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+.exact .sum th,.exact .sum td{border-top:1px solid var(--ink);font-weight:700}
+.sets td:nth-child(2){font-weight:700;white-space:nowrap}
+.sets .num.pos{color:var(--pos)}.sets .num.neg{color:var(--neg)}
+.plainwrap{max-height:none}
+
+/* Disclosures: assumptions, exact values and traces are one click away */
+.tools{margin-top:18px;border-bottom:1px solid var(--line)}
+.disc{border-top:1px solid var(--line)}
+.disc>summary{cursor:pointer;color:var(--accent);font-weight:700;padding:11px 0 11px 28px;min-height:44px;display:block;position:relative;list-style:none}
+.disc>summary::-webkit-details-marker{display:none}
+.disc>summary:before{content:"+";position:absolute;left:0;top:12px;display:grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:.8rem;line-height:1}
+.disc[open]>summary:before{content:"\2212"}
+.disc>:not(summary){margin-bottom:14px}
+.disc p+p,.disc ul+p{margin-top:8px}
+.paths{margin:4px 0 8px;font-size:.87rem}
+.paths li{padding:2px 0 2px 14px;position:relative}
+.paths li:before{content:"";position:absolute;left:2px;top:.8em;width:5px;border-top:1px solid var(--muted)}
+.assume{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 24px;font-size:.93rem;margin:4px 0 10px}
+.assume li b{display:block}
+
+/* Split layouts */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:8px}
+.split p+p{margin-top:10px}
+.stack>*+*{margin-top:12px}
+
+/* One site's arithmetic */
+.cash{padding:18px 20px}
+.cash label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}
+.cash input[type=range]{display:block;width:100%;margin:12px 0 2px;accent-color:var(--accent);height:28px}
+.cash output{font:700 1.3rem Space,sans-serif;letter-spacing:-.02em}
+.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.need{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--soft)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* Share and export */
+.share{padding:18px 20px;margin-top:30px}
+.share .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.share input{flex:1 1 260px;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px;min-height:40px;font:.87rem ui-monospace,Menlo,Consolas,monospace}
+pre{font:.8rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;max-height:340px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+
+/* Three bodies of evidence */
+.bodies{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border-block:1px solid var(--ink)}
+.bodies li{padding:18px 22px 20px 0}
+.bodies li+li{padding-left:22px;border-left:1px solid var(--line)}
+.bodies h3{margin:8px 0 6px}
+.bodies p:not(.ev){color:var(--muted);font-size:.93rem}
+
+/* Network timeline */
+.rangebar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:end;margin-top:22px}
+.dates{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.dates label{font-size:.8rem;font-weight:700;color:var(--muted);display:grid;gap:3px}
+.dates input{border:1px solid var(--line);border-radius:6px;background:var(--box);padding:6px 8px;min-height:40px;font-weight:700;max-width:100%}
+.dual{position:relative;height:44px}
+.track{position:absolute;left:11px;right:11px;top:20px;height:4px;background:var(--line);border-radius:2px}
+.track i{position:absolute;top:0;bottom:0;background:var(--accent)}
+.dual input{position:absolute;left:0;top:0;width:100%;height:44px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:transparent;height:44px}
+.dual input::-moz-range-track{background:transparent}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:22px;height:22px;margin-top:11px;border-radius:50%;background:var(--box);border:2px solid var(--accent);cursor:ew-resize}
+.dual input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--box);border:2px solid var(--accent);cursor:ew-resize}
+.dual input:focus-visible{outline:none}
+.dual input:focus-visible::-webkit-slider-thumb{background:var(--accent);box-shadow:0 0 0 2px var(--box),0 0 0 4px var(--mine)}
+.dual input:focus-visible::-moz-range-thumb{background:var(--accent);box-shadow:0 0 0 2px var(--box),0 0 0 4px var(--mine)}
+.rangeends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:-4px}
+.rangesay{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-weight:700}
+.rangesay .quiet{min-height:32px;padding:3px 10px;font-size:.82rem}
+#rangeProblem{font-weight:400}
+.timeline{margin-top:6px}
+.phead{display:flex;justify-content:space-between;gap:2px 14px;flex-wrap:wrap;align-items:baseline;font-size:.87rem;margin-top:16px}
+.unit{color:var(--muted);margin-left:7px}
+.pval{font-weight:700}
+.na{color:var(--muted);font-style:italic}
+.plot,.xaxis{display:block;max-width:100%;overflow:visible}
+.plot{cursor:crosshair;touch-action:pan-y}
+.gridline{stroke:var(--line)}.baseline{stroke:var(--data)}
+.ytick,.xtick,.blanklabel{font-size:11px;fill:var(--muted)}
+.series{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.area{fill:var(--wash)}
+.dot{fill:var(--accent)}
+.refline{stroke:var(--ink);stroke-dasharray:5 4}
+.refnote:before{content:"";display:inline-block;width:18px;border-top:1.5px dashed var(--ink);vertical-align:middle;margin-right:6px}
+.blank{fill:url(#hatch)}
+.blankedge{stroke:var(--ink);stroke-dasharray:2 2}
+.blanklabel{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--box);stroke-width:4px}
+.marker{stroke:var(--ink);stroke-width:1}
+.markdot{fill:var(--box);stroke:var(--ink);stroke-width:2}
+.inspect{margin-top:6px}
+.inspect label{font-weight:700;font-size:.87rem;display:block;margin-top:8px}
+#day{display:block;accent-color:var(--accent);height:30px;margin-top:2px;margin-bottom:2px;max-width:100%}
+#observed{display:block;font-size:.93rem;max-width:none}
+.gapnote{border-left:3px solid var(--ink);padding-left:10px;margin-top:14px;max-width:none}
+
+/* Reporting gaps */
+.gapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;margin-top:10px;align-items:start}
+.denoms{display:grid;gap:0}
+.denoms>div{padding:12px 0;border-top:1px solid var(--line)}
+.denoms>div:first-child{border-top:1px solid var(--ink)}
+.denoms .n{font:700 1.6rem/1.15 Space,sans-serif;letter-spacing:-.03em;display:block}
+.denoms .of{color:var(--muted);font-size:.93rem;max-width:none}
+.denoms>p{border-top:1px solid var(--ink);padding-top:10px;max-width:none}
+.gcharts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:30px 0 16px}
+.gchart h4+p{min-height:2.6em;margin-bottom:6px}
+.grow,.gaxis{display:grid;grid-template-columns:minmax(0,9.5em) minmax(40px,1fr) 4.4em;gap:8px;align-items:center;font-size:.87rem;min-height:26px}
+.gtrack{height:12px;background:var(--soft);display:block}
+.gtrack i{display:block;height:100%;background:var(--data)}
+.grow.top .gname{font-weight:700}
+.grow.top .gtrack i{background:var(--accent)}
+.gval{text-align:right}
+.gaxis{min-height:16px;font-size:.75rem;color:var(--muted)}
+.gaxis .ax span:nth-child(2){position:static;transform:none}
+
+/* Limits */
+.counts{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink);margin:18px 0 22px}
+.counts div{padding:16px 20px 16px 0}
+.counts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.counts b{font:700 clamp(2rem,5.2vw,3.5rem)/1 Space,sans-serif;letter-spacing:-.04em;display:block}
+.cannot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px}
+.cannot li{border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}
+.cannot b{color:var(--ink);display:block}
+.plainlist li{padding:3px 0 3px 14px;position:relative;color:var(--muted)}
+.plainlist li:before{content:"";position:absolute;left:2px;top:.85em;width:5px;border-top:1px solid var(--muted)}
+.foot{padding:26px 0 48px;border-top:1px solid var(--ink);color:var(--muted);font-size:.87rem}
+.foot p{max-width:none}
+.foot p+p,.foot ul+p{margin-top:8px}
+
+@media(max-width:1000px){
+ .bar{gap:15px}header nav{gap:15px}
+ .cmp{grid-template-columns:minmax(0,1fr)}
+ .gcharts{grid-template-columns:minmax(0,1fr);gap:22px}
+ .gchart h4+p{min-height:0}
+}
+@media(max-width:820px){
+ .three,.bodies{grid-template-columns:1fr}
+ .three{gap:18px}
+ .bodies li,.bodies li+li{padding:16px 0;border-left:none}
+ .bodies li+li{border-top:1px solid var(--line)}
+ .split,.gapgrid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .cannot{grid-template-columns:1fr}
+ .rangebar{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .bar{height:auto;display:grid;grid-template-columns:auto 1fr;gap:0;padding-top:8px}
+ header nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:0;height:44px}
+ header nav a{min-width:0;padding:0 2px;font-size:.87rem}
+ section{padding:32px 0}
+ .toc span{display:none}
+ .toc{gap:0 18px}
+ section:first-of-type{padding-top:16px}
+ h1{margin:8px 0 8px}
+ .lede{font-size:1rem}
+ .viewbar{margin-top:12px}
+ .seg{display:flex;width:100%}.seg button{flex:1;padding:6px 8px}
+ .drow{grid-template-columns:50px minmax(0,1fr) 78px;gap:6px;min-height:44px;font-size:.87rem;padding:0 2px 0 6px}
+ .drow.axis{min-height:22px}
+ .drow.static{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when val" "rail rail";gap:2px 8px;padding:8px 2px}
+ .drow.static .when{grid-area:when}.drow.static .rail{grid-area:rail}.drow.static .val{grid-area:val}
+ .drow.static.axis{display:none}
+ .pair{grid-template-columns:1fr}
+ .res{padding:16px 0}
+ .res+.res{padding-left:0;border-left:none;border-top:1px solid var(--line)}
+ .counts{grid-template-columns:1fr}
+ .counts div{padding:12px 0;display:flex;align-items:baseline;gap:12px}
+ .counts div+div{padding-left:0;border-left:none;border-top:1px solid var(--line)}
+ .counts b{min-width:1.3em}
+ .detail,.cash,.share{padding:14px}
+ .exact th,.exact td{padding:6px 9px}
+ .plainwrap .exact tbody th{white-space:normal}
+ .refnote{display:block;margin-left:0}
+ /* The results table becomes one block per result. Its roles are set in the markup, so it still reads as a table. */
+ .sets,.sets tbody,.sets th,.sets td{display:block}
+ .sets thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .sets tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:11px 12px;border-top:1px solid var(--soft)}
+ .sets tbody tr:first-child{border-top:none}
+ .sets tbody th,.sets td{padding:0;border:none;white-space:normal}
+ .sets td:last-child{grid-column:1/-1;color:var(--muted)}
+ .dates label{flex:1 1 130px}.dates input{width:100%}
+}
+@media(min-width:701px) and (max-width:900px){
+ .bar{gap:14px}header nav{gap:14px}header nav a{font-size:.9rem}
+}
+/* The same two-row header the app uses on a phone: two links beside the name, four below. */
+@media(max-width:480px){
+ .bar{grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:44px 44px;padding-top:4px}
+ .brand{grid-row:1;grid-column:1/11;position:relative;z-index:1;justify-self:start;gap:7px;font-size:1.2rem}
+ header nav{grid-row:1/3;grid-column:1/-1;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:44px 44px;height:auto}
+ header nav a{height:44px;padding:0;font-size:.84rem;white-space:nowrap}
+ header nav a:nth-child(1){grid-area:1/11/2/15}
+ header nav a:nth-child(2){grid-area:1/15/2/21}
+ header nav a:nth-child(3){grid-area:2/1/3/8;justify-items:start}
+ header nav a:nth-child(4){grid-area:2/8/3/14}
+ header nav a:nth-child(5){grid-area:2/14/3/19}
+ header nav a:nth-child(6){grid-area:2/19/3/25;justify-items:end}
+ header nav a[aria-current]{text-decoration:underline 2px var(--accent);text-underline-offset:7px}
+ header nav a[aria-current]:after{display:none}
+}
+@media(max-width:359px){
+ h1{font-size:1.62rem;margin:8px 0 8px}
+ .lede{font-size:.95rem}
+ .ev{font-size:.75rem}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{header nav,.toc,.tools,.share,.rangebar,.inspect input,.skip{display:none}section{padding:18px 0;break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the findings</a>
+<header><div class="wrap bar">
+<a href="index.html#start" class="brand"><img src="mark.svg" width="24" height="24" alt="">Deflate</a>
+<nav aria-label="Main"><a href="index.html#start">Start</a><a href="index.html#draft">Challenge</a><a href="index.html#lab">Funding lab</a><a href="index.html#learn">Workshop</a><a href="index.html#geo">Regions</a><a href="findings.html" aria-current="page">Findings</a></nav>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1M-1 7 7-1M5 7 7 5" stroke="#5d625b" stroke-width="1.1"/></pattern></defs></svg>
+
+<div id="unavailable" class="wrap unavailable" hidden>
+<p class="kicker">Findings</p>
+<h1>The findings cannot be shown.</h1>
+<p id="unavailableWhy">The evidence for this page did not load.</p>
+<p>No figure is shown without the aggregate file behind it. To rebuild, run <code>python3 tools/build_evidence.py --write</code>, then <code>python3 tools/build_findings.py --write</code>, and serve the <code>dist</code> folder.</p>
+<p>The <a href="index.html#draft">Challenge</a> and the rest of Deflate do not need this page.</p>
+</div>
+<noscript><p class="wrap unavailable">This page draws its charts and tables with a script. Turn scripts on to read the findings.</p></noscript>
+
+<main id="main" class="wrap">
+<p id="linkNote" role="status" hidden></p>
+
+<section id="results" aria-labelledby="h-results">
+<p class="ev"><b>Evidence 2 of 3</b>Retrospective simulation · {{network.rows|count}} development days, {{comparison.totals.allFixed.dates|int}} decisions, {{comparison.totals.allFixed.boards|int}} boards · measured demand, assumed behaviour</p>
+<h1 id="h-results">At {{comparison.design.planningPrice|usd}} per HNT the plan wins {{comparison.totals.matchedFixed.datesAhead|int}} of {{comparison.totals.matchedFixed.dates|int}} dates. At recorded prices it wins {{comparison.totals.matchedRecorded.datesAhead|int}}.</h1>
+<p class="lede">Two ways to share {{comparison.design.budgetHnt|int}} HNT among {{comparison.design.sitesPerBoard|int}} sites for {{comparison.design.fundedDays|int}} days: equal shares, or a plan sized from past traffic. The boards and the demand are the same in both views. Only the dollar value of each morning’s payment changes.</p>
+
+<div class="viewbar">
+<div class="seg" id="mode" role="group" aria-label="Price view"><button type="button" data-price="fixed" aria-pressed="true">Fixed {{=comparison.design.planningPrice|usd}}</button><button type="button" data-price="recorded" aria-pressed="false">Recorded prices</button></div>
+<p class="charttitle" id="cmpTitle" aria-live="polite"></p>
+</div>
+<div class="cmp">
+<div id="chart">
+<div class="legend" id="cmpLegend"></div>
+<div class="drow axis"><span>Date</span><span class="ax" id="cmpAxis"></span><span class="val">Difference</span></div>
+<div id="rows"></div>
+<p class="note">One row is one decision date: {{comparison.design.boardsPerDate|int}} boards, traffic served over the {{comparison.design.fundedDays|int}} funded days, in simulated GB. Select a row to compare that date in both price views.</p>
+</div>
+<aside id="detail" class="panel detail" aria-live="polite" aria-label="The selected decision date"></aside>
+</div>
+
+<div class="pair" id="headline">
+<div class="res">
+<p class="lab">Fixed {{comparison.design.planningPrice|usd}} per HNT</p>
+<p class="big pos">{{comparison.totals.matchedFixed.diffGb|s2}} <span class="u">GB</span></p>
+<p class="sub"><b>{{comparison.totals.matchedFixed.datesAhead|int}} of {{comparison.totals.matchedFixed.dates|int}}</b> dates ahead of equal shares</p>
+<p class="set">Matched set: {{comparison.totals.matchedFixed.dates|int}} comparable dates, {{comparison.totals.matchedFixed.boards|int}} boards. Every payment is valued at the price the grants were sized at.</p>
+</div>
+<div class="res">
+<p class="lab">Recorded daily prices</p>
+<p class="big neg">{{comparison.totals.matchedRecorded.diffGb|s2}} <span class="u">GB</span></p>
+<p class="sub"><b>{{comparison.totals.matchedRecorded.datesAhead|int}} of {{comparison.totals.matchedRecorded.dates|int}}</b> dates ahead of equal shares</p>
+<p class="set">Matched set: the same {{comparison.totals.matchedRecorded.dates|int}} dates, the same {{comparison.totals.matchedRecorded.boards|int}} boards. Each payment is valued at that day’s recorded price.</p>
+</div>
+</div>
+<p class="note">Candidate plan minus equal shares. {{derived.leftOut|md}} is out of both columns: its window includes {{prices.withoutPrice.0|date}}, a day with usage records and no payment records. That day has no price and none is filled in.</p>
+
+<div class="three">
+<div><h3>What happened</h3><p>Valued at {{comparison.design.planningPrice|usd}} per HNT, the candidate plan served more traffic than equal shares on every comparable date. Valued at each day’s recorded price, the same plans served less on {{comparison.totals.matchedRecorded.datesBehind|int}} of {{comparison.totals.matchedRecorded.dates|int}} dates. The sign of the result depends on the price.</p></div>
+<div><h3>Which assumption mattered</h3><p>The price of HNT, used twice. First to <b>size the grants</b>: each plan chose its HNT as if a token were worth {{comparison.design.planningPrice|usd}}. Then to <b>value the payments later</b>, morning by morning. All {{prices.below2|int}} of {{prices.days|int}} recorded daily prices are below {{comparison.design.planningPrice|usd}} and {{prices.below1|int}} are below {{comparison.totals.fixedOneDollar.price|usd}}. The grants keep their {{comparison.design.planningPrice|usd}} sizing in both views.</p></div>
+<div><h3>What cannot be inferred</h3><p>That either plan would keep a real site open. No grant was paid and the closures are modeled from a fixed daily cost. Whether the loss comes from sizing grants at a price that never occurred is the question of <a href="#sizing">the follow-up below</a>, which is exploratory. {{comparison.totals.allFixed.dates|int}} dates from one network cannot rank the plans for another year.</p></div>
+</div>
+
+<div class="tools">
+<details class="disc" id="assumptions"><summary>Assumptions behind this comparison</summary>
+<ul class="assume">
+<li><b>{{comparison.design.budgetHnt|int}} HNT a board</b>whole tokens, paid in {{comparison.design.fundedDays|int}} daily parts</li>
+<li><b>{{comparison.design.sitesPerBoard|int}} sites a board, {{comparison.design.boardsPerDate|int}} boards a date</b>drawn at random from eligible sites</li>
+<li><b>{{comparison.design.dailyCostUsd|usd2}} a day to stay open</b>an assumed cost, the same for every site</li>
+<li><b>{{comparison.design.feePerGbUsd|usd2}} earned per GB</b>an assumed fee on measured traffic</li>
+<li><b>{{comparison.design.reserveUsd|usd2}} of starting cash</b>assumed, the same for every site</li>
+<li><b>Planning price {{comparison.design.planningPrice|usd2}} per HNT</b>a what-if: no recorded day was that high</li>
+</ul>
+<p><b>Candidate plan:</b> {{comparison.candidate.label|text}}. <b>Compared with:</b> {{comparison.baseline.label|text}}, {{derived.equalShareHnt|int}} HNT a site. Both schedule the same HNT on every board.</p>
+<p><b>Clock:</b> {{clock|text}}</p>
+<p><b>Recorded price:</b> {{prices.unit|text}} It is known only after the day ends, so it is an outcome and never an input to a plan. It is not a rate anyone could have traded at that morning.</p>
+<p><b>Closure:</b> a site that cannot pay a morning’s cost closes in the model and its later payments stop. No real site closed because of this.</p>
+</details>
+<details class="disc" id="cmpTable"><summary>Exact values for all {{comparison.totals.allFixed.dates|int}} dates</summary>
+<div class="tablewrap" id="cmpTableWrap" tabindex="0" role="region" aria-label="Exact values by decision date"></div>
+<p><button type="button" class="quiet" id="cmpCsv">Download these dates as CSV</button> <span id="cmpSay" role="status" class="small"></span></p>
+</details>
+<details class="disc" data-trace="compare"><summary>Trace this chart to its source</summary><div class="tracebody"></div></details>
+</div>
+
+</section>
+
+<nav class="toc" id="toc" aria-label="On this page"><span>On this page</span><a href="#results">By date</a><a href="#sets">Every result</a><a href="#sizing">Sizing follow-up</a><a href="#day21">After funding stops</a><a href="#payments">HNT paid</a><a href="#evidence">Evidence</a><a href="#network">Network</a><a href="#gaps">Reporting gaps</a><a href="#limits">Limits</a></nav>
+
+<section id="sets" aria-labelledby="h-sets">
+<p class="ev"><b>Evidence 2 of 3</b>Retrospective simulation · measured demand, assumed behaviour</p>
+<h2 id="h-sets">Every result, with the set it belongs to.</h2>
+<p>Each figure below is the candidate plan minus equal shares, in GB of traffic served. Figures from different sets are never added together.</p>
+<div class="tablewrap plainwrap" tabindex="0" role="region" aria-label="Every result with its matched set">
+<table class="exact sets" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">Candidate minus equal shares</th><th scope="col" role="columnheader">The set it belongs to</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">All dates, fixed {{comparison.design.planningPrice|usd}}</th><td class="num pos" role="cell">{{comparison.totals.allFixed.diffGb|s2}} GB</td><td role="cell">All {{comparison.totals.allFixed.dates|int}} dates, {{comparison.totals.allFixed.boards|int}} boards. {{comparison.totals.allFixed.datesAhead|int}} dates ahead, {{comparison.totals.allFixed.datesBehind|int}} behind.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Comparable dates, fixed {{comparison.design.planningPrice|usd}}</th><td class="num pos" role="cell">{{comparison.totals.matchedFixed.diffGb|s2}} GB</td><td role="cell">{{comparison.totals.matchedFixed.dates|int}} dates, {{comparison.totals.matchedFixed.boards|int}} boards. {{comparison.totals.matchedFixed.datesAhead|int}} dates ahead, {{comparison.totals.matchedFixed.datesBehind|int}} behind. {{derived.leftOut|md}} left out.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Comparable dates, recorded daily prices</th><td class="num neg" role="cell">{{comparison.totals.matchedRecorded.diffGb|s2}} GB</td><td role="cell">The same {{comparison.totals.matchedRecorded.dates|int}} dates, {{comparison.totals.matchedRecorded.boards|int}} boards. {{comparison.totals.matchedRecorded.datesAhead|int}} date ahead, {{comparison.totals.matchedRecorded.datesBehind|int}} behind. {{derived.leftOut|md}} left out.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">All dates, fixed {{comparison.totals.fixedOneDollar.price|usd}} (a sensitivity check)</th><td class="num neg" role="cell">{{comparison.totals.fixedOneDollar.diffGb|s2}} GB</td><td role="cell">All {{comparison.totals.fixedOneDollar.dates|int}} dates. The same plans, sized at {{comparison.design.planningPrice|usd}}, with every payment valued at {{comparison.totals.fixedOneDollar.price|usd}}.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Clean {{derived.windowDays|int}}-day windows, fixed {{comparison.design.planningPrice|usd}}, the whole window</th><td class="num neg" role="cell">{{comparison.totals.cleanDay21.netDiffGb|s2}} GB</td><td role="cell">{{comparison.totals.cleanDay21.dates|count}} dates, {{comparison.totals.cleanDay21.boards|int}} boards. A subset: never mixed with the {{comparison.totals.allFixed.dates|int}} or the {{comparison.totals.matchedFixed.dates|int}}.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">The fixed {{comparison.totals.fixedOneDollar.price|usd}} check also loses. So the recorded-price result is not only an effect of prices moving from day to day: the same plans fall behind at a steady {{comparison.totals.fixedOneDollar.price|usd}} too.</p>
+
+<div class="split" style="margin-top:34px">
+<div class="stack">
+<h3>One site’s arithmetic: what an equal share buys</h3>
+<p>This is arithmetic on the assumptions above. It is not a measurement. It shows why the price matters: the same grant covers less of a fixed cost when a token is worth less.</p>
+<p class="small">{{comparison.design.fundedDays|int}} mornings at {{comparison.design.dailyCostUsd|usd2}} cost {{derived.fundedCostUsd|usd2}}. The figure is the least a site could need. A site can still run short earlier if its traffic arrives late.</p>
+<details class="disc" data-trace="cash"><summary>Trace these numbers to their source</summary><div class="tracebody"></div></details>
+</div>
+<div class="panel cash">
+<label for="price">HNT price <output id="usd" for="price"></output></label>
+<input type="range" id="price" aria-describedby="bill">
+<div class="scale"><span id="priceLow"></span><span id="priceHigh"></span></div>
+<div class="need"><span>Least traffic the site must carry</span><output id="gb" for="price" aria-live="polite"></output></div>
+<p class="small" id="bill"></p>
+<div class="presets" id="pricePresets"></div>
+</div>
+</div>
+</section>
+
+<section id="sizing" aria-labelledby="h-sizing">
+<p class="ev"><b>Evidence 2 of 3</b>Retrospective simulation · an exploratory follow-up, {{sizing.experiment|text}} · the same {{sizing.dates|int}} comparable dates and {{sizing.boards|int}} boards · recorded daily prices · measured demand, assumed behaviour</p>
+<h2 id="h-sizing">Sized at the last known price, the same planner came out ahead.</h2>
+<p>The candidate plan sized its grants as if a token were worth {{comparison.design.planningPrice|usd}}. No recorded day was that high. This follow-up asks one question, written down before it was run: is the loss at recorded prices explained by sizing the grants for a price that never occurred? It changes one thing. {{sizing.rule|text}} On these dates that price ran from {{sizing.planningPrice.min|usd4}} to {{sizing.planningPrice.max|usd4}}. All three plans are then valued at each day’s recorded price.</p>
+<div class="pair">
+<div class="res">
+<p class="lab">Last-price plan minus the {{comparison.design.planningPrice|usd}} plan</p>
+<p class="big pos">{{sizing.contrasts.sizing.diffGb|s2}} <span class="u">GB</span></p>
+<p class="sub"><b>{{sizing.contrasts.sizing.datesAhead|int}} of {{sizing.contrasts.sizing.dates|int}}</b> dates ahead</p>
+<p class="set">The sizing effect: the same planner, the same boards, one different planning price. With any one date left out it stays between {{sizing.contrasts.sizing.leaveOneOutGb.0|s2}} and {{sizing.contrasts.sizing.leaveOneOutGb.1|s2}} GB.</p>
+</div>
+<div class="res">
+<p class="lab">Last-price plan minus equal shares</p>
+<p class="big pos">{{sizing.contrasts.lastPriceVsEqual.diffGb|s2}} <span class="u">GB</span></p>
+<p class="sub"><b>{{sizing.contrasts.lastPriceVsEqual.datesAhead|int}} of {{sizing.contrasts.lastPriceVsEqual.dates|int}}</b> dates ahead of equal shares</p>
+<p class="set">On the same dates the {{comparison.design.planningPrice|usd}} plan is {{sizing.contrasts.twoDollarVsEqual.diffGb|s2}} GB against equal shares, the recorded-price figure at the top of this page.</p>
+</div>
+</div>
+<p class="note"><b>{{sizing.assumption|text}}</b> If that price was in fact published later, the rule would have to use an older one and these figures would change.</p>
+
+<div class="split" style="margin-top:30px">
+<div>
+<div class="tablewrap plainwrap" tabindex="0" role="region" aria-label="The three plans at recorded daily prices">
+<table class="exact">
+<caption><span>Three plans over the same {{sizing.boards|int}} boards, every payment valued at that day’s recorded price. Simulated outcomes from measured traffic and prices.</span></caption>
+<thead><tr><th scope="col">Over the funded days</th><th scope="col">Equal shares</th><th scope="col">{{comparison.design.planningPrice|usd}} plan</th><th scope="col">Last-price plan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sites funded per board</th><td class="num">{{sizing.arms.equal.fundedSites|n1}}</td><td class="num">{{sizing.arms.twoDollarPlan.fundedSites|n1}}</td><td class="num">{{sizing.arms.lastPricePlan.fundedSites|n1}}</td></tr>
+<tr><th scope="row">Largest grant on a board, HNT</th><td class="num">{{sizing.arms.equal.largestGrantHnt|n1}}</td><td class="num">{{sizing.arms.twoDollarPlan.largestGrantHnt|n1}}</td><td class="num">{{sizing.arms.lastPricePlan.largestGrantHnt|n1}}</td></tr>
+<tr><th scope="row">Paid, HNT</th><td class="num">{{sizing.arms.equal.paidHnt|n2}}</td><td class="num">{{sizing.arms.twoDollarPlan.paidHnt|n2}}</td><td class="num">{{sizing.arms.lastPricePlan.paidHnt|n2}}</td></tr>
+<tr><th scope="row">Share of scheduled HNT paid</th><td class="num">{{sizing.arms.equal.paidPct|pct2}}</td><td class="num">{{sizing.arms.twoDollarPlan.paidPct|pct2}}</td><td class="num">{{sizing.arms.lastPricePlan.paidPct|pct2}}</td></tr>
+<tr><th scope="row">Dollars disbursed</th><td class="num">{{sizing.arms.equal.usdDisbursed|usd2}}</td><td class="num">{{sizing.arms.twoDollarPlan.usdDisbursed|usd2}}</td><td class="num">{{sizing.arms.lastPricePlan.usdDisbursed|usd2}}</td></tr>
+<tr><th scope="row">Traffic served, GB</th><td class="num">{{sizing.arms.equal.servedGb|n2}}</td><td class="num">{{sizing.arms.twoDollarPlan.servedGb|n2}}</td><td class="num">{{sizing.arms.lastPricePlan.servedGb|n2}}</td></tr>
+<tr><th scope="row">Share of demand served</th><td class="num">{{sizing.arms.equal.sharePct|pct2}}</td><td class="num">{{sizing.arms.twoDollarPlan.sharePct|pct2}}</td><td class="num">{{sizing.arms.lastPricePlan.sharePct|pct2}}</td></tr>
+<tr><th scope="row">GB over no grants, per paid HNT</th><td class="num">{{sizing.arms.equal.gbOverNoGrantsPerPaidHnt|n2}}</td><td class="num">{{sizing.arms.twoDollarPlan.gbOverNoGrantsPerPaidHnt|n2}}</td><td class="num">{{sizing.arms.lastPricePlan.gbOverNoGrantsPerPaidHnt|n2}}</td></tr>
+<tr><th scope="row">Sites open on the last funded day, per board</th><td class="num">{{sizing.arms.equal.sitesOpenDay14|n2}}</td><td class="num">{{sizing.arms.twoDollarPlan.sitesOpenDay14|n2}}</td><td class="num">{{sizing.arms.lastPricePlan.sitesOpenDay14|n2}}</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="stack">
+<h3>Where the gain comes from</h3>
+<p>Concentration. At every recorded price an equal share pays less each morning than a site’s daily cost, so a site without enough traffic of its own closes and its remaining payments are never made: equal shares paid out {{sizing.arms.equal.paidPct|pct2}} of its HNT. Planning at a realistic price, the planner funded {{sizing.arms.lastPricePlan.fundedSites|n1}} of {{comparison.design.sitesPerBoard|int}} sites on an average board, kept them open and paid out {{sizing.arms.lastPricePlan.paidPct|pct2}}.</p>
+<h3>What it costs</h3>
+<p>More than half the sites on a board get nothing. The last-price plan also disburses more money, so part of its lead is a larger spend: per paid HNT it adds {{sizing.arms.lastPricePlan.gbOverNoGrantsPerPaidHnt|n2}} GB over no grants against {{sizing.arms.equal.gbOverNoGrantsPerPaidHnt|n2}} for equal shares.</p>
+<h3>What cannot be inferred</h3>
+<p>{{sizing.status|text}} Equal shares stays the default in this project. The result is consistent with the unrealistic planning price explaining the loss. It is not a test on unseen dates, and no grant was paid.</p>
+</div>
+</div>
+</section>
+
+<section id="day21" aria-labelledby="h-day21">
+<p class="ev"><b>Evidence 2 of 3</b>Retrospective simulation · a subset: {{comparison.totals.cleanDay21.dates|count}} dates, {{comparison.totals.cleanDay21.boards|int}} boards, fixed {{comparison.design.planningPrice|usd}} · measured demand, assumed behaviour</p>
+<h2 id="h-day21">A week after funding stopped, the gain was gone.</h2>
+<div class="split">
+<div>
+<div id="d21"></div>
+<p class="note">Candidate plan minus equal shares, GB served, pooled over {{comparison.totals.cleanDay21.dates|count}} dates and {{comparison.totals.cleanDay21.boards|int}} boards at a fixed {{comparison.design.planningPrice|usd}} per HNT.</p>
+<details class="disc" data-trace="day21"><summary>Trace this chart to its source</summary><div class="tracebody"></div></details>
+</div>
+<div class="stack">
+<p>{{comparison.totals.cleanDay21.dates|count}} of the {{comparison.totals.allFixed.dates|int}} decision dates have {{derived.windowDays|int}}-day windows that share no day with each other: {{comparison.totals.cleanDay21.dates|smdlist}}. On those, the candidate plan served {{comparison.totals.cleanDay21.fundedDiffGb|s2}} GB against equal shares over the {{comparison.design.fundedDays|int}} funded days and {{comparison.totals.cleanDay21.weekThreeDiffGb|s2}} GB in the {{comparison.design.followUpDays|int}} days after. Together: {{comparison.totals.cleanDay21.netDiffGb|s2}} GB.</p>
+<div class="tablewrap plainwrap" tabindex="0" role="region" aria-label="Sites still open, by plan">
+<table class="exact">
+<caption><span>Mean sites still open per board, out of {{comparison.design.sitesPerBoard|int}}. Modeled, not observed.</span></caption>
+<thead><tr><th scope="col">Day</th><th scope="col">Candidate plan</th><th scope="col">Equal shares</th></tr></thead>
+<tbody>
+<tr><th scope="row">Day {{comparison.design.fundedDays|int}}, the last funded day</th><td class="num">{{comparison.totals.cleanDay21.candidateOnlineDay14|n2}}</td><td class="num">{{comparison.totals.cleanDay21.baselineOnlineDay14|n2}}</td></tr>
+<tr><th scope="row">Day {{derived.windowDays|int}}</th><td class="num">{{comparison.totals.cleanDay21.candidateOnlineDay21|n2}}</td><td class="num">{{comparison.totals.cleanDay21.baselineOnlineDay21|n2}}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">This subset answers a different question from the comparison above, on fewer dates. Its figures are not part of the {{comparison.totals.matchedFixed.dates|int}}-date totals.</p>
+</div>
+</div>
+</section>
+
+<section id="payments" aria-labelledby="h-payments">
+<p class="ev"><b>Evidence 2 of 3</b>Retrospective simulation · all {{comparison.totals.allFixed.dates|int}} dates, {{comparison.totals.allFixed.boards|int}} boards, fixed {{comparison.design.planningPrice|usd}} · measured demand, assumed behaviour</p>
+<h2 id="h-payments">The candidate plan paid out more HNT and served less per HNT paid.</h2>
+<div class="split">
+<div>
+<div class="tablewrap plainwrap" tabindex="0" role="region" aria-label="HNT scheduled and paid, by plan">
+<table class="exact">
+<caption><span>HNT over all {{comparison.totals.allFixed.boards|int}} boards. A payment stops when the model closes a site, so HNT paid is an outcome. The {{comparison.design.budgetHnt|int}} HNT a board is a cap, not a spend.</span></caption>
+<thead><tr><th scope="col">Over the funded days</th><th scope="col">Candidate plan</th><th scope="col">Equal shares</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scheduled, HNT</th><td class="num">{{comparison.totals.payments.scheduledHnt|int}}</td><td class="num">{{comparison.totals.payments.scheduledHnt|int}}</td></tr>
+<tr><th scope="row">Paid, HNT</th><td class="num">{{comparison.totals.payments.candidatePaidHnt|n2}}</td><td class="num">{{comparison.totals.payments.baselinePaidHnt|n2}}</td></tr>
+<tr><th scope="row">Not paid, HNT</th><td class="num">{{derived.payments.candidateUnpaidHnt|n2}}</td><td class="num">{{derived.payments.baselineUnpaidHnt|n2}}</td></tr>
+<tr><th scope="row">GB over no grants, per paid HNT</th><td class="num">{{comparison.totals.payments.candidateGbOverNoGrantsPerPaidHnt|n2}}</td><td class="num">{{comparison.totals.payments.baselineGbOverNoGrantsPerPaidHnt|n2}}</td></tr>
+</tbody>
+</table>
+</div>
+<details class="disc" data-trace="payments"><summary>Trace this table to its source</summary><div class="tracebody"></div></details>
+</div>
+<div class="stack">
+<p>Of {{comparison.totals.payments.scheduledHnt|int}} HNT scheduled for each plan, the candidate plan paid {{comparison.totals.payments.candidatePaidHnt|n2}} HNT ({{derived.payments.candidatePaidPct|pct2}}) and equal shares paid {{comparison.totals.payments.baselinePaidHnt|n2}} HNT ({{derived.payments.baselinePaidPct|pct2}}). Per paid HNT, the candidate plan served {{comparison.totals.payments.candidateGbOverNoGrantsPerPaidHnt|n2}} GB more than no grants at all. Equal shares served {{comparison.totals.payments.baselineGbOverNoGrantsPerPaidHnt|n2}} GB.</p>
+<h3>Missing reports in the scored windows</h3>
+<p>The {{comparison.totals.allFixed.boards|int}} boards hold {{comparison.totals.missingReports.siteDays|int}} site-days. On {{comparison.totals.missingReports.noReport|int}} of them ({{derived.missing.noReportPct|pct2}}) the site sent no report. A missing report is counted as {{comparison.totals.missingReports.countedAs|text}}. It is not a closure. On {{comparison.totals.missingReports.recordedZero|int}} site-days ({{derived.missing.recordedZeroPct|pct2}}) the site reported zero bytes, which is a report.</p>
+<p class="small">If a missing report is filled with the same weekday from before the decision, the difference over all {{comparison.totals.allFixed.dates|int}} dates at {{comparison.design.planningPrice|usd}} is {{comparison.totals.missingReports.carryDiffGb|s2}} GB in place of {{comparison.totals.allFixed.diffGb|s2}} GB.</p>
+</div>
+</div>
+
+<div class="panel share" id="share">
+<h3>Share or export this view</h3>
+<p class="small" id="viewSay"></p>
+<div class="row"><input type="text" id="linkOut" readonly aria-label="Link to this view"><button type="button" class="quiet" id="copyLink">Copy link</button><button type="button" class="quiet" id="caseBtn">Download case summary (JSON)</button></div>
+<p class="small" id="exportSay" role="status"></p>
+<p class="small">The link carries five public settings: price view, decision date, first day, last day and inspected day. The case summary holds aggregate figures, source file names and their hashes. Neither holds a site, a place or anything from this browser.</p>
+<details class="disc" id="caseBox"><summary>Read the case summary here</summary><pre id="casePreview" tabindex="0" aria-label="Case summary"></pre></details>
+</div>
+</section>
+
+<section id="evidence" aria-labelledby="h-evidence">
+<h2 id="h-evidence">Three bodies of evidence, kept apart.</h2>
+<p>Deflate draws on three different kinds of record. Each supports a different kind of statement. Every chart and table on this page says which one it shows.</p>
+<ol class="bodies">
+<li><p class="ev"><b>Evidence 1 of 3</b>Worked example</p><h3>Six selected September boards</h3><p>The boards in the <a href="index.html#draft">Challenge</a> and the <a href="index.html#lab">Funding lab</a>. They were picked with hindsight to teach the cash rules. They show how one round works. They are not a sample and not a test, and no figure on this page comes from them.</p></li>
+<li><p class="ev"><b>Evidence 2 of 3</b>Retrospective simulation</p><h3>{{network.rows|count}} development days, {{comparison.totals.allFixed.dates|int}} decisions, {{comparison.totals.allFixed.boards|int}} boards</h3><p>Traffic, payments and prices are measured public records. The funding decisions, the daily cost and the closures are assumed. A record’s arrival time can differ from its publication time. This is the source of the comparison above and of the network timeline below.</p></li>
+<li><p class="ev"><b>Evidence 3 of 3</b>Observed reporting patterns</p><h3>Monthly reporting-gap tables</h3><p>Counts of sites whose usage reports stopped for {{gaps.thresholdDays|int}} days in a row, {{derived.gaps.firstMonth|monthname}} to {{derived.gaps.lastMonth|month}}. Nothing in them is simulated. A missing report does not establish a closure or a lost customer.</p></li>
+</ol>
+</section>
+
+<section id="network" aria-labelledby="h-network">
+<p class="ev"><b>Evidence 2 of 3</b>The measured side · {{network.rows|count}} development days of public records · nothing on this chart is simulated</p>
+<h2 id="h-network">Traffic fell faster than the count of sites.</h2>
+<p>From {{derived.months.was|monthname}} to {{derived.months.now|month}} the median daily reported traffic fell {{derived.months.tbFallPct|pct1}}, from {{derived.months.wasTb|n2}} to {{derived.months.nowTb|n2}} TB. The median count of sites with traffic fell {{derived.months.sitesFallPct|pct1}}, from {{derived.months.wasSites|int}} to {{derived.months.nowSites|int}}. This compares two months and names no cause. {{derived.months.now|monthname}} had already been seen when the comparison was made.</p>
+
+<div class="rangebar">
+<div class="dates">
+<label for="from">First day (UTC)<input type="date" id="from"></label>
+<label for="to">Last day (UTC)<input type="date" id="to"></label>
+</div>
+<div>
+<div class="dual" id="dual"><div class="track"><i id="fill"></i></div>
+<input type="range" id="fromRange" aria-label="First day of the range">
+<input type="range" id="toRange" aria-label="Last day of the range"></div>
+<div class="rangeends"><span id="rangeLow"></span><span id="rangeHigh"></span></div>
+</div>
+<p class="rangesay"><span id="rangeSay" role="status"></span><button type="button" class="quiet" id="reset">Show all days</button><span id="rangeProblem" role="alert" class="small"></span></p>
+</div>
+
+<div id="trend" class="timeline"></div>
+<div class="inspect">
+<label for="day">Inspect one day in the range</label>
+<input type="range" id="day" step="1">
+<output id="observed" for="day" aria-live="polite"></output>
+</div>
+<p class="gapnote" id="netNote"></p>
+<p class="note">Four scales, one time axis. Every scale starts at zero. A day runs from midnight to midnight UTC. No event annotations are shown: they are withheld until a primary source and its date have been checked, and none could be checked offline.</p>
+
+<div class="tools">
+<details class="disc" id="netTable"><summary id="netTableSummary">Exact values for these days</summary>
+<div class="tablewrap" id="netTableWrap" tabindex="0" role="region" aria-label="Exact daily values for the selected range"></div>
+<p><button type="button" class="quiet" id="netCsv">Download these days as CSV</button> <span id="netSay" role="status" class="small"></span></p>
+<p class="small">The CSV names its source tables, UTC dates, units and denominators in its first rows. A missing value is an empty cell with a status. It is never written as zero.</p>
+</details>
+<details class="disc"><summary>What each line measures</summary>
+<ul class="plainlist">
+<li><b>Reported traffic:</b> {{network.units.reportedTb|text}}. From {{network.tables.usage|text}}.</li>
+<li><b>Sites with traffic:</b> {{network.units.sitesWithTraffic|text}}. Its denominator is sites reporting: {{network.units.sitesReporting|text}}.</li>
+<li><b>HNT paid:</b> {{network.units.hntPaid|text}}. From {{network.tables.payments|text}}.</li>
+<li><b>Daily reward price:</b> {{network.units.priceUsd|text}}. {{prices.days|int}} days have a price: lowest {{prices.min|usd4}}, median {{prices.median|usd4}}, highest {{prices.max|usd4}}.</li>
+<li><b>Positive traffic is not coverage.</b> These are network totals. They do not say where service exists. The regional view is on the <a href="index.html#geo">Regions</a> screen.</li>
+</ul>
+</details>
+<details class="disc" data-trace="network"><summary>Trace this chart to its source</summary><div class="tracebody"></div></details>
+</div>
+</section>
+
+<section id="gaps" aria-labelledby="h-gaps">
+<p class="ev"><b>Evidence 3 of 3</b>Observed reporting patterns · monthly reporting-gap tables, {{derived.gaps.firstMonth|monthname}} to {{derived.gaps.lastMonth|month}}</p>
+<h2 id="h-gaps">Few of the gaps, most of the traffic at stake.</h2>
+<div class="gapgrid">
+<div class="stack">
+<h3>What a reporting gap is, and is not</h3>
+<p>A reporting gap is {{gaps.thresholdDays|int}} days in a row with no usage report from a site that had reported before. A report of zero bytes is still a report and ends the gap. A missing report is not a closure: it does not say the site was switched off, removed or out of business, and {{gaps.episodes.returnRatePct|pct1}} of the gaps that could be followed had a report again within {{gaps.returnWithinDays|int}} days.</p>
+<p class="small">The blank day in the timeline above is a different thing. {{prices.withoutPrice.0|date}} is missing from the archive of payment files. It is not a site’s reporting gap.</p>
+</div>
+<div class="denoms" id="denoms">
+<div><span class="n">{{gaps.episodes.total|int}}</span><p class="of"><b>gap episodes.</b> {{gaps.episodes.fullyFollowed|int}} of them could be followed for {{gaps.returnWithinDays|int}} days. Of those, {{gaps.episodes.returned|int}} ({{gaps.episodes.returnRatePct|pct1}}) had a report again and {{derived.gaps.notReturned|int}} did not.</p></div>
+<div><span class="n">{{derived.gaps.incidentSites|int}}</span><p class="of"><b>hotspot-months with a new gap,</b> out of {{derived.gaps.atRisk|int}} at-risk hotspot-months in {{derived.gaps.months|int}} months ({{derived.gaps.riskPct|pct2}}). A hotspot counts once a month.</p></div>
+<div><span class="n">{{gaps.episodes.sitesAffected|int}}</span><p class="of"><b>distinct hotspots with at least one gap,</b> out of {{gaps.sitesSeen|int}} seen in the {{network.rows|count}} days. A hotspot counts once.</p></div>
+<p class="small">Three counts, three denominators. They are never added together or divided by one another.</p>
+</div>
+</div>
+<div class="gcharts" id="groups"></div>
+<p>The busiest group, {{gaps.groups.3.name|text}}, is {{derived.gaps.topSharePct|pct2}} of the new gaps and {{derived.gaps.topGbSharePct|pct2}} of the earlier traffic of the sites that had one. That group already carries {{derived.gaps.topBaselineSharePct|pct2}} of all at-risk earlier traffic, so a large share is expected. All sites with a new gap together carried {{derived.gaps.allGbSharePct|pct2}} of at-risk earlier traffic.</p>
+<div class="tools">
+<details class="disc"><summary>Exact counts by group</summary><div class="tablewrap plainwrap" id="gapTableWrap" tabindex="0" role="region" aria-label="Exact gap counts by group"></div></details>
+<details class="disc"><summary>Counts by month</summary><div class="tablewrap plainwrap" id="gapMonthsWrap" tabindex="0" role="region" aria-label="Gap counts by month"></div></details>
+<details class="disc" data-trace="gaps"><summary>Trace these charts to their source</summary><div class="tracebody"></div></details>
+</div>
+</section>
+
+<section id="limits" aria-labelledby="h-limits">
+<h2 id="h-limits">What this cannot tell you.</h2>
+<div class="counts">
+<div><b>{{comparison.totals.allFixed.dates|int}}</b><span>decision dates in all, from {{derived.firstDecision|md}} to {{derived.lastDecision|date}}</span></div>
+<div><b>{{comparison.totals.matchedFixed.dates|int}}</b><span>dates comparable at both prices</span></div>
+<div><b>{{comparison.totals.cleanDay21.dates|count}}</b><span>dates with a clean {{derived.windowDays|int}}-day window</span></div>
+</div>
+<ul class="cannot">
+<li><b>No causal claim.</b>No grant was paid. Closures are modeled, so nothing here shows that a grant kept a real site open.</li>
+<li><b>No commercial claim.</b>The daily cost, the starting cash and the fee per GB are assumptions. They are not any operator’s accounts.</li>
+<li><b>No profitability claim.</b>GB served in a simulation is not revenue, margin or return.</li>
+<li><b>No investment claim.</b>The HNT price is used only to value a payment. Nothing here is a view on the token.</li>
+<li><b>No national-coverage claim.</b>Network totals and random boards do not say where service exists. Positive traffic is not radio coverage.</li>
+<li><b>Not independent trials.</b>Sites repeat across boards and the history windows overlap, so the dates cannot be counted as separate experiments.</li>
+</ul>
+<h3 style="margin-top:26px">Limits written into the aggregate file</h3>
+<ul class="plainlist" id="limitsList" style="margin-top:6px"></ul>
+</section>
+</main>
+
+<footer class="wrap foot">
+<p><b>Sources.</b> Every figure on this page is read from <a href="evidence.json">evidence.json</a> (schema {{schema|text}}), which is built by <code>{{recipe|text}}</code> from the dated reports below, written {{derived.reportDate|date}}.</p>
+<ul class="paths" id="sources"></ul>
+<p><b>Population.</b> {{population|text}}</p>
+<p><b>Kind.</b> {{kind|text}} The reserved days are not in this file. No private site record is in this page, its links or its downloads.</p>
+<p>Field definitions: <a href="https://docs.helium.com/network-data/mobile-network-data/">Helium Mobile network data</a>. Nothing on this page needs a network connection.</p>
+</footer>
+
+<script type="application/json" id="evidence-data">/*EVIDENCE*/</script>
+<script src="findings.js"></script>
+<script>if(!document.body.classList.contains("ready")){document.getElementById("unavailable").hidden=false;document.body.classList.add("no-evidence")}</script>
+</body></html>

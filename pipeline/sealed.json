@@ -1,0 +1,16 @@
+{
+ "what": "The reserved evaluation days, copied from Helium as sealed files. Their contents have not been opened.",
+ "snapshots": {
+  "hotspots.usage_stats": "6210357366135942684",
+  "rewards.data_transfer": "8681267201839834964"
+ },
+ "start": "2026-10-05",
+ "end": "2026-12-20",
+ "days": 77,
+ "files": 154,
+ "bytes": 426521029,
+ "missing": {},
+ "sealed_on": "2026-12-29",
+ "ledger_sha256": "035a998d6de897b4a0d2424046216b05fe9659065e4dc5f5e1d0c9498181ba8e",
+ "contents_opened": false
+}

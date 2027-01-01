@@ -1,0 +1,24 @@
+{
+ "schema": "signal-geo-verification-1",
+ "source": "invented fixture",
+ "written_by": "the fixture itself",
+ "note": "INVENTED FIXTURE. These checks are true by construction, because the fixture defines its own columns, units and cells.",
+ "declared": {
+  "location_encoding": "abstract-cell",
+  "time_unit": "s",
+  "time_zone": "UTC",
+  "partition": "utc-day",
+  "trusted": [
+   "valid"
+  ]
+ },
+ "checked": {
+  "schema": true,
+  "units": true,
+  "time_zone": true,
+  "partitions": true,
+  "location_encoding": true,
+  "trust_semantics": true,
+  "availability": true
+ }
+}
