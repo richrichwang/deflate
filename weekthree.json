@@ -1,0 +1,369 @@
+{
+ "version": "2026-09-v1",
+ "dates": [
+  "2026-09-07",
+  "2026-09-08",
+  "2026-09-09",
+  "2026-09-10",
+  "2026-09-11",
+  "2026-09-12",
+  "2026-09-13",
+  "2026-09-14",
+  "2026-09-15",
+  "2026-09-16",
+  "2026-09-17",
+  "2026-09-18",
+  "2026-09-19",
+  "2026-09-20",
+  "2026-09-21",
+  "2026-09-22",
+  "2026-09-23",
+  "2026-09-24",
+  "2026-09-25",
+  "2026-09-26",
+  "2026-09-27"
+ ],
+ "model": {
+  "reserve": 5,
+  "cost": 1.25,
+  "fee": 0.1,
+  "price": 2,
+  "budget": 100,
+  "installments": 14,
+  "days": 21
+ },
+ "boards": 6,
+ "sites": 120,
+ "plans": [
+  {
+   "key": "fewest",
+   "scheduled": 600,
+   "paid": 594.5714285714286,
+   "firstBytes": 7825457947313,
+   "lateBytes": 2225296178244,
+   "daily": [
+    120,
+    120,
+    120,
+    120,
+    116,
+    115,
+    113,
+    113,
+    113,
+    112,
+    112,
+    112,
+    110,
+    108,
+    72,
+    33,
+    24,
+    22,
+    20,
+    19,
+    18
+   ]
+  },
+  {
+   "key": "original",
+   "scheduled": 600,
+   "paid": 594.5714285714286,
+   "firstBytes": 7825457947313,
+   "lateBytes": 2808287230308,
+   "daily": [
+    120,
+    120,
+    120,
+    120,
+    116,
+    115,
+    113,
+    113,
+    113,
+    112,
+    112,
+    112,
+    110,
+    108,
+    80,
+    48,
+    43,
+    41,
+    38,
+    35,
+    28
+   ]
+  },
+  {
+   "key": "most",
+   "scheduled": 600,
+   "paid": 594.5714285714286,
+   "firstBytes": 7825457947313,
+   "lateBytes": 2934979248286,
+   "daily": [
+    120,
+    120,
+    120,
+    120,
+    116,
+    115,
+    113,
+    113,
+    113,
+    112,
+    112,
+    112,
+    110,
+    108,
+    74,
+    41,
+    40,
+    40,
+    40,
+    40,
+    40
+   ]
+  }
+ ],
+ "tieBreak": "Where two plans tie on the day-21 count, the plan kept gives the most HNT to the site with the highest site ID, then to the next highest, and so on. Where two one-HNT moves tie, the move kept is on the earliest round, takes from the lowest site ID, then gives to the lowest site ID. Traffic plays no part in either rule, so the week-three GB of the fewest and most plans are examples, not limits.",
+ "move": {
+  "board": "Open field",
+  "sites": 20,
+  "qualifying": 36,
+  "qualifyingAllBoards": 853,
+  "scheduled": 100,
+  "paid": 98.5,
+  "firstBytes": 991943873994,
+  "lateBytes": [
+   272382268266,
+   316656448691
+  ],
+  "online": [
+   [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    12,
+    4,
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    12,
+    5,
+    4,
+    4,
+    3,
+    3,
+    2
+   ]
+  ],
+  "from": {
+   "name": "Quartz",
+   "before": 2,
+   "after": 1,
+   "openDays": [
+    21,
+    21
+   ],
+   "cash14": [
+    20.242364621900002,
+    18.242364621899995
+   ]
+  },
+  "to": {
+   "name": "Flint",
+   "before": 3,
+   "after": 4,
+   "openDays": [
+    15,
+    20
+   ],
+   "cash14": [
+    1.9497490320000006,
+    3.949749031999997
+   ],
+   "lateBytes": [
+    2662731929,
+    12480747613,
+    2881792604,
+    15951416680,
+    5767021576,
+    7193201952,
+    7383567652
+   ],
+   "open": [
+    [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   ],
+   "cashDay16": [
+    0.9660222249000006,
+    2.966022224899997
+   ]
+  }
+ },
+ "practice": {
+  "label": "Made up, not Helium data",
+  "board": "Practice board",
+  "sites": 4,
+  "scheduled": 10,
+  "paid": 9.357142857142858,
+  "firstBytes": 551000000000,
+  "lateBytes": [
+   227000000000,
+   260000000000
+  ],
+  "online": [
+   [
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2
+   ]
+  ],
+  "from": {
+   "name": "Demo A",
+   "before": 4,
+   "after": 3,
+   "openDays": [
+    21,
+    21
+   ],
+   "cash14": [
+    24.400000000000013,
+    22.399999999999995
+   ]
+  },
+  "to": {
+   "name": "Demo B",
+   "before": 2,
+   "after": 3,
+   "openDays": [
+    15,
+    19
+   ],
+   "cash14": [
+    1.6000000000000008,
+    3.600000000000003
+   ],
+   "lateBytes": [
+    4000000000,
+    9000000000,
+    8000000000,
+    7000000000,
+    9000000000,
+    6000000000,
+    5000000000
+   ],
+   "open": [
+    [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false
+    ]
+   ],
+   "cashDay16": [
+    0.7500000000000008,
+    2.750000000000003
+   ]
+  }
+ }
+}
