@@ -97,7 +97,7 @@ def check(browser, base, w, h):
     assert nav.evaluate_all("""as => { const r = as.map(a => a.getBoundingClientRect()); return r.every((a, i) => a.left >= 0 && a.right <= innerWidth + .5 && a.width > 20 && a.height >= 30 &&
         r.every((b, j) => j <= i || b.left >= a.right - .5 || b.top >= a.bottom - .5)); }"""), "the navigation links overlap or leave the window"
     rows_used = len(set(nav.evaluate_all("as => as.map(a => Math.round(a.getBoundingClientRect().top))")))
-    assert rows_used == (2 if w <= 480 else 1), (tag, rows_used)
+    assert rows_used == (2 if w <= 374 else 1), (tag, rows_used)  # one row under the name, two on the narrowest phones
     no_overflow(page, w, "first view")
 
     # The first chart and its control are in the first screen, before any methodology.

@@ -877,8 +877,8 @@ test('the styles use the app palette and add no motion', () => {
   const mine = css.slice(css.indexOf('/* Week-three replay'));
   assert.ok(mine.length > 200 && mine.length < css.length, 'a marked block for the replay');
   assert.doesNotMatch(mine, /animation|transition|@keyframes|scroll-behavior/);
-  // Colours come from the app's variables. The two written out are ones the app already writes out.
-  assert.deepEqual([...new Set(mine.match(/#[0-9a-f]{3,8}\b/gi))].sort(), ['#c9a85c', '#fff']);
+  // Colours come from the app's variables. The one written out is one the app already writes out.
+  assert.deepEqual([...new Set(mine.match(/#[0-9a-f]{3,8}\b/gi))].sort(), ['#fff']);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\*\{transition:none!important\}\}/);
   // Every class the markup uses that starts with "after" has a rule or is only a hook for scripts.
   const used = new Set([...STATES, ...FORGED].flatMap(s => [...A.page(facts, s).matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(' '))).filter(c => c.startsWith('after')));

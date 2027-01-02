@@ -8,36 +8,35 @@
 .tags .labentry{font-size:.8rem}
 
 /* A note about a link that was opened, or could not be */
-.labflash{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--mine-wash);box-shadow:inset 3px 0 var(--mine);font-size:.9rem;line-height:1.4}
-.labflash.bad{background:#fbece6;box-shadow:inset 3px 0 var(--neg);color:#7c2e1b}
+.labflash{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:10px 14px;background:var(--mine-wash);font-size:.93rem;line-height:1.4}
+.labflash.bad{background:var(--neg-wash);color:var(--neg)}
 .labflash .link{white-space:nowrap;min-height:28px}
 
-.lablayout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:24px;align-items:start}
-.labside{display:flex;flex-direction:column;gap:16px;align-self:stretch;min-width:0}
-#labmetrics,#labmore{margin-top:24px}
+.lablayout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px;align-items:start}
+.labside{display:flex;flex-direction:column;gap:32px;align-self:stretch;min-width:0}
+#labmetrics,#labmore{margin-top:56px;border-top:1px solid var(--line);padding-top:28px}
 #labsites{min-width:0}
 
 /* The 20 sites and their grants: the thing being changed */
-.labtop{position:sticky;top:0;z-index:2;background:var(--box);border-radius:6px 6px 0 0}
-.labtop .panelhead{flex-wrap:wrap;gap:4px 16px;padding-top:12px}
+.labtop{position:sticky;top:0;z-index:2;background:var(--bg);margin-top:-10px;padding-top:10px}
+.labtop .panelhead{flex-wrap:wrap;gap:4px 16px}
 .lableft{display:flex;align-items:center;gap:10px;font-size:.93rem;color:var(--muted);white-space:nowrap}
 .lableft b{font:700 1.4rem/1 Space,sans-serif;letter-spacing:-.5px;color:var(--ink);min-width:2ch;text-align:right}
 .labmeter{display:block;width:96px;height:8px;background:var(--soft);border-radius:2px;overflow:hidden}
 .labmeter i{display:block;height:100%;background:var(--mine);transition:width .2s ease}
-.labtools{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px 10px}
+.labtools{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 12px}
 .labtools .quiet{min-height:34px;padding:4px 12px;font-size:.87rem;gap:6px}
 .labtools select{min-height:34px;font-size:.87rem}
 [data-action=labundo][aria-disabled=true]{color:var(--data);cursor:default}
-.labnote{margin:0;padding:0 16px;font-size:.87rem;line-height:1.4}
-.labnote.good,.labnote.bad{padding:8px 16px}
-.labnote.good{background:var(--mine-wash);box-shadow:inset 3px 0 var(--mine)}
-.labnote.bad{background:#fbece6;box-shadow:inset 3px 0 var(--neg);color:#7c2e1b;font-weight:700}
-.labgrid{display:grid;grid-template-columns:minmax(88px,1.1fr) minmax(64px,1fr) 74px 96px 86px 124px;gap:12px;align-items:center;padding:0 16px}
-.lablabels{height:34px;background:var(--soft);color:var(--muted);border-block:1px solid var(--line);font-size:.8rem;font-weight:700}
+.labnote{margin:0;font-size:.9rem;line-height:1.4}
+.labnote.good,.labnote.bad{padding:8px 12px;margin-bottom:8px}
+.labnote.good{background:var(--mine-wash)}
+.labnote.bad{background:var(--neg-wash);color:var(--neg);font-weight:700}
+.labgrid{display:grid;grid-template-columns:minmax(88px,1.1fr) minmax(64px,1fr) 74px 96px 86px 124px;gap:14px;align-items:center}
+.lablabels{height:34px;color:var(--muted);border-bottom:1px solid var(--data);font-size:.85rem}
 .lablabels .num{text-align:right}.lablabels .mid{text-align:center}
 .labrow{min-height:46px;border-bottom:1px solid var(--soft)}
-.labrow:hover{background:#faf7ef}
-.labrow.has{box-shadow:inset 3px 0 var(--mine)}
+
 .labrow.has .labsite b,.labrow.has .labamt{color:var(--mine)}
 .labsite{gap:8px;min-width:0}
 .labsite small{display:inline-flex;align-items:center;gap:2px;font-size:.74rem;font-weight:700;color:var(--muted);white-space:nowrap}
@@ -50,31 +49,31 @@
 /* Read out by a screen reader on a wide screen, where the column heading shows it */
 .lablabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .labstep{display:grid;grid-template-columns:36px 52px 36px;height:36px;justify-self:center}
-.labstep button{border:1px solid var(--line);background:var(--box);color:var(--accent);font:700 1.1rem/1 DM,sans-serif;height:100%}
+.labstep button{border:1px solid var(--line);color:var(--accent);font:700 1.1rem/1 DM,sans-serif;height:100%}
 .labstep button:first-child{border-radius:6px 0 0 6px}.labstep button:last-child{border-radius:0 6px 6px 0}
 .labstep button:hover:not([aria-disabled=true]){border-color:var(--accent);background:var(--wash)}
-.labstep [aria-disabled=true]{color:var(--data);cursor:default;background:var(--bg)}
+.labstep [aria-disabled=true]{color:var(--data);cursor:default}
 .labamt{width:100%;height:100%;border:1px solid var(--line);border-inline:0;border-radius:0;background:var(--box);text-align:center;font-weight:700;cursor:text;padding:0;font-variant-numeric:tabular-nums}
 .labamt:focus-visible{outline-offset:-2px}
-.labamt[aria-invalid=true]{background:#fbece6;color:var(--neg);box-shadow:inset 0 0 0 2px var(--neg)}
+.labamt[aria-invalid=true]{background:var(--neg-wash);color:var(--neg);box-shadow:inset 0 0 0 2px var(--neg)}
 
 /* Replay price, then re-planning as a step of its own */
 #labprice h2{margin-bottom:4px}
 #labprice .muted{margin:0 0 10px;line-height:1.45}
-.labprices{display:grid;gap:6px}
-.labprices button{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:0 8px;text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--box);padding:6px 12px 6px 38px;min-height:40px;position:relative}
-.labprices button:before{content:"";position:absolute;left:12px;top:50%;margin-top:-8px;width:16px;height:16px;border:2px solid var(--data);border-radius:50%;box-sizing:border-box}
-.labreplan{margin-top:14px;padding-top:14px;border-top:1px solid var(--soft)}
-.labprices button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.labprices button[aria-pressed=true]:before{border:5px solid var(--ink)}
+.labprices{border-top:1px solid var(--line)}
+.labprices button{display:flex;width:100%;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:0 8px;text-align:left;border-bottom:1px solid var(--line);padding:10px 0 10px 28px;min-height:44px;position:relative}
+.labprices button:before{content:"";position:absolute;left:0;top:50%;margin-top:-8px;width:16px;height:16px;border:2px solid var(--data);border-radius:50%;box-sizing:border-box}
+.labreplan{margin-top:20px}
+
+.labprices button[aria-pressed=true]:before{border:5px solid var(--accent)}
 .labprices button span{font-size:.8rem;color:var(--muted);font-weight:400;line-height:1.3}
-.labprices button:hover:not(:disabled){border-color:var(--accent)}
-.labprices button:disabled{background:var(--bg);color:var(--muted)}
+.labprices button:hover:not(:disabled) b{color:var(--accent)}
+.labprices button:disabled{color:var(--muted)}
 .labprices button:disabled:before{border-style:dashed}
 .labwhy{margin:8px 0 0;font-size:.85rem;line-height:1.45;color:var(--muted)}
 .labwhy:empty{display:none}
-.labwhy.bad,#labrecwhy{padding:8px 12px;background:#fbece6;box-shadow:inset 3px 0 var(--neg);color:#7c2e1b}
-.labfrozen{display:flex;gap:8px;align-items:start;margin:10px 0 0;padding:8px 12px;background:var(--sim-wash);border:1px dashed #c9a85c;border-radius:4px;color:var(--sim);font-size:.87rem;font-weight:700;line-height:1.4}
+.labwhy.bad,#labrecwhy{padding:8px 12px;background:var(--neg-wash);color:var(--neg)}
+.labfrozen{display:flex;gap:8px;align-items:start;margin:12px 0 0;font-size:.9rem;font-weight:700;line-height:1.4}
 .labfrozen svg{margin-top:2px}
 #labprice .quiet.wide{white-space:normal;text-align:center;line-height:1.3;padding:8px 12px;border-color:var(--accent);color:var(--accent)}
 #labprice .quiet.wide:disabled{border-color:var(--line);color:var(--muted)}
@@ -97,26 +96,26 @@
 #sim h2{margin-bottom:4px}
 #sim p{margin:0}
 #sim .muted{line-height:1.45}
-.labbars{display:grid;gap:12px;margin-top:14px}
+.labbars{display:grid;gap:18px;margin-top:18px}
 .labbarhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.93rem}
 .labname{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-width:0}
 .labbarhead b{white-space:nowrap}
-.labkey{display:inline-block;flex:none;width:12px;height:12px;border-radius:2px;background:var(--muted);box-sizing:border-box}
+.labkey{display:inline-block;flex:none;width:10px;height:10px;background:var(--muted);box-sizing:border-box}
 .labkey.mine,.labtrack .mine{background:var(--mine)}
 .labkey.forecast,.labtrack .forecast{background:var(--accent)}
 .labkey.reference,.labtrack .reference{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px);border:1px solid var(--ink)}
-.labtrack{height:14px;background:var(--soft);margin:5px 0 4px;border-radius:2px;overflow:hidden}
+.labtrack{height:10px;background:var(--soft);margin:6px 0 5px;overflow:hidden}
 .labtrack i{display:block;height:100%;background:var(--muted);transition:width .25s ease;box-sizing:border-box}
 #sim .labfoot{font-size:.8rem;color:var(--muted);line-height:1.35}
-.labverdict{margin:14px 0 0!important;font-weight:700;line-height:1.4;font-size:.93rem}
-.labref{margin-top:14px;padding-top:12px;border-top:1px dashed var(--data)}
-.labreftitle{margin:0 0 8px!important;font-size:.8rem;font-weight:700;color:var(--sim)}
+.labverdict{margin:20px 0 0!important;font-weight:700;line-height:1.4;font-size:1rem;color:var(--ink)}
+.labref{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.labreftitle{margin:0 0 10px!important;font-size:.87rem}
 .labstale{margin:6px 0 0!important;font-size:.85rem;line-height:1.45;color:var(--sim)}
 .labstale .link,.labcaveat .link{display:inline;text-align:left;font-size:inherit}
 /* What the historical-forecast plan is sized for: one small setting under that plan's bar. */
-.labsize{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px;font-size:.8rem;color:var(--muted);font-weight:700}
-.labsize .seg{background:var(--box)}
-.labsize .seg button{font-size:.8rem;padding:3px 10px;min-height:30px}
+.labsize{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px;font-size:.87rem;color:var(--muted)}
+
+.labsize .seg button{font-size:.87rem;min-height:30px}
 .labsize .seg button:disabled{color:var(--data);text-decoration:line-through}
 .labsize p{flex-basis:100%;margin:2px 0 0!important;font-weight:400;font-size:.8rem;line-height:1.45}
 .labsize p .link{display:inline;font-size:inherit}
@@ -134,7 +133,8 @@
 .labtable thead th{white-space:nowrap}
 .labtable thead .labkey{margin-right:6px;vertical-align:-1px}
 .labtable thead small{display:block}
-.labtable td.mine,.labtable thead th.mine{background:var(--mine-wash)}
+.labtable td.mine,.labtable thead th.mine{color:var(--mine)}
+.labtable td.mine{font-weight:700}
 .labtable td.reference{color:var(--muted)}
 .labtable .labwide td{text-align:left;color:var(--muted);font-size:.87rem}
 .labtable .off{color:var(--data)}
@@ -163,16 +163,16 @@ dialog.labsheet{width:min(720px,94%)}
 .labledger td small{display:block}
 .labledger thead th{white-space:normal}
 .labledger thead small{display:block}
-.labledger .labshut td,.labledger .labshut th{background:#fbece6}
+.labledger .labshut td,.labledger .labshut th{background:var(--neg-wash)}
 .labledger .labshut.later td,.labledger .labshut.later th{background:none;color:var(--muted)}
-.labledger .why{text-align:left;font-weight:700;color:#7c2e1b}
+.labledger .why{text-align:left;font-weight:700;color:var(--neg)}
 .labledger .later .why{font-weight:400;color:var(--muted)}
 
 @media(min-width:881px) and (min-height:640px){
  #sim{position:sticky;top:12px}
 }
 @media(max-width:1150px){
- .lablayout{grid-template-columns:minmax(0,1fr) 332px;gap:16px}
+ .lablayout{grid-template-columns:minmax(0,1fr) 320px;gap:40px}
  .labgrid{grid-template-columns:minmax(78px,1.1fr) minmax(48px,.8fr) 68px 92px 80px 116px;gap:8px}
  .labstep{grid-template-columns:34px 48px 34px}
 }
@@ -189,15 +189,16 @@ dialog.labsheet{width:min(720px,94%)}
  .labsize .seg button{min-height:44px}
  .labsize p .link{display:inline-flex;min-height:44px;align-items:center}
  #lablimits .switch{min-height:44px}
- #labmetrics,#labmore{margin-top:16px}
+ #labmetrics,#labmore{margin-top:40px}
  body:has(#labsites) footer.wrap{padding-bottom:96px}
  #dock .count{border:0;background:none;padding-inline:4px;white-space:nowrap}
 }
 @media(max-width:640px){
  /* A phone row: the name and the grant box on one line, the figures under the name */
  .lablabels{display:none}
- .labtop{border-bottom:1px solid var(--line)}
- .labgrid.labrow{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:26px auto;grid-template-areas:"name step" "meta step";gap:0 10px;padding:6px 12px;min-height:60px}
+ .labtop{border-bottom:1px solid var(--line);margin-top:8px;padding-bottom:10px}
+ .labtools{padding-top:12px}
+ .labgrid.labrow{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:26px auto;grid-template-areas:"name step" "meta step";gap:0 10px;padding:6px 0;min-height:60px}
  .labsite{grid-area:1/1/3/2;align-self:stretch;align-items:flex-start;padding-top:5px;min-height:48px}
  .labspark{display:none}
  .labmeta{display:flex;flex-wrap:wrap;gap:0 10px;grid-area:meta;align-self:end;pointer-events:none;font-size:.78rem;color:var(--muted);line-height:1.5}
@@ -205,8 +206,6 @@ dialog.labsheet{width:min(720px,94%)}
  .labmeta .num:not(.neg){color:var(--muted)}
  .lablabel{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
  .labstep{grid-area:step;align-self:center}
- .labtools{padding-inline:12px}
- .labnote{padding-inline:12px!important}
  .lableft b{font-size:1.2rem}
  .labmeter{width:64px}
  /* The table of figures: one figure per block, the four plans named under it */
@@ -233,6 +232,6 @@ dialog.labsheet{width:min(720px,94%)}
 }
 /* On the narrowest phones the two sizing options stack, so neither is cut. */
 @media(max-width:360px){
- .labsize .seg{display:grid;width:100%}
+ .labsize .seg{display:grid;width:100%;justify-items:start}
  .labsize .seg button{text-align:left}
 }

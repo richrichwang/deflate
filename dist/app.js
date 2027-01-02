@@ -118,8 +118,7 @@ function banner(kicker,title,line,extra=''){
  return '<section class="masthead"><div class="context"><div class="kicker">'+kicker+'</div><h1>'+title+'</h1><p>'+line+'</p></div>'+extra+'</section>';
 }
 function roundbar(){
- return '<div class="roundbar">'+picker()+'<span class="progressDots" aria-label="Round '+(index+1)+' of '+data.rounds.length+'">'+
-   data.rounds.map((r,i)=>'<button data-action="round" data-id="'+i+'" aria-label="Round '+(i+1)+' · '+r.name+'" aria-pressed="'+(i===index)+'"></button>').join('')+'</span></div>';
+ return '<div class="roundbar">'+picker()+'</div>';
 }
 function change(v){
  return '<span class="'+(v>=0?'pos':'neg')+'">'+(v===Infinity?'New':(v>0?'+':'')+pct(v))+'</span>';
@@ -164,8 +163,9 @@ function render(){
     // The link to the replay is words only. No figure from week three may sit
     // on the Challenge, where that week is still hidden.
     main.innerHTML='<section id="overview"></section>'+
-      '<div class="afterentry"><a class="quiet" href="#after">What happens after day 14? '+ico('next',15)+'</a><span>Optional. A short replay of the week after the grants stop. It asks before it shows anything from week three.</span></div>'+
-      '<div class="layout"><section class="panel board" id="board"></section><aside id="sidebar"></aside></div><div id="dock"></div>';
+      '<div class="afterentry"><a class="quiet" href="#after">What happens after day 14? '+ico('next',15)+'</a><span>Optional replay. It asks before it shows week three.</span></div>'+
+      '<div class="layout"><section class="panel board" id="board"></section><aside id="sidebar"></aside></div>'+
+      '<div id="dock"></div>';
     drawDraft();
   } else if(page==='lab') renderLab();else if(page==='after') renderAfter(main,data.version,{version:data.version,revealed:revealedBoards()});else if(page==='learn') renderLearn();else renderOther(query);
 }

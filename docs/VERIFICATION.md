@@ -275,6 +275,15 @@ Richard signed the three checks at a terminal and asked for the join to be run o
 - **The change.** Beside the side panel, 881 to 1040 pixels, the table shows five columns and leaves out the typical day, which is still shown when a site is opened. From 701 to 880 all six fit.
 - **Acceptance after this change:** 32 of 32 steps pass: 403 JavaScript tests, 104 geography tests and the five browser tests.
 
+## A plainer design on every screen (January 1, 2027)
+
+- **The change.** Sections are separated by space and one thin line in place of boxes. Only things that can be pressed or typed in have an outline. A choice between views is a row of words with a line under the one in use. The site tiles on Start are a list with bars. Labels such as "Simulation" and "invented data" are plain text in the same places. The header's "Methodology" button is gone; the link in the footer stays.
+- **No figure moved.** No calculation file, data file or save key changed. `dist/evidence.json` and `dist/geo.json` are untouched, and the builder still checks 257 figures on Findings against their fields.
+- **One fault fixed.** On Findings, the scale above the "week after funding stopped" chart did not line up with its bars.
+- **Tests changed for the layout.** Start's ledger has one row for all the mornings after a closure, which the tests now check by date range and count. On a phone at least 375 pixels wide the six links take one row. One colour left the replay's style block.
+- **Faults the existing tests caught on the way.** The link to the replay had moved off the Challenge's first screen, the second row of the funding results fell below the first phone screen, and the budget buttons were too narrow for a thumb. All three were put right and those tests were not changed.
+- **Acceptance after this change:** 32 of 32 steps pass: 403 JavaScript tests, 104 geography tests and the five browser tests. All fourteen screenshots in `docs/screenshots/` were retaken from this build.
+
 ## Not checked
 
 - Why the Challenge browser test failed once (see above). It may be a timing fault in the test or a rare fault in the grant box; neither was shown.

@@ -303,7 +303,7 @@ test('the ledger is Signal.runSite’s own output, row for row', () => {
   assert.deepEqual(w.ledger.fixed, S.runSite(mine.bytes, mine.grant * 1e8, d.dailyCostUsd, d.planningPrice, false));
   const html = part(T.page(f, w, st('plan', 'fixed', 14), []), 'startledger', 'id="startnext"');
   const rows = [...html.matchAll(/<tr role="row"( class="(\w+)")?[^>]*>(.*?)<\/tr>/g)].slice(1);
-  assert.equal(rows.length, 14, 'one row for each of the 14 mornings');
+  assert.equal(rows.length, run.closed + 2, 'one row for each morning up to the closure, and one for all the mornings after it');
   const usd = T.format.usd;
   run.ledger.forEach((r, n) => {
     const text = words(rows[n][3]);
@@ -320,12 +320,12 @@ test('the ledger is Signal.runSite’s own output, row for row', () => {
       assert.ok(text.includes(usd(r.ready)) && text.includes(usd(d.dailyCostUsd - r.ready)));
     }
   });
-  // Runsite stops at the closure. Each later morning is a row that says the instalment was not paid.
+  // Runsite stops at the closure. One row covers every later morning: its first and last date and how many instalments were not paid.
   assert.equal(run.ledger.length, run.closed + 1);
-  for (let n = run.closed + 1; n < 14; n++) {
-    assert.equal(rows[n][2], 'unpaid');
-    assert.match(words(rows[n][3]), /Closed\. Instalment not paid\./);
-  }
+  const rest = rows[run.closed + 1];
+  const day = n => new Date(rounds.dates[n] + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+  assert.equal(rest[2], 'unpaid');
+  assert.equal(words(rest[3]), day(run.closed + 1) + ' to ' + day(13) + ' Closed. ' + (13 - run.closed) + ' instalments not paid.');
   assert.equal((html.match(/class="missed"/g) || []).length, 1);
   const unpaid = (mine.grant * 1e8 - run.paidBones) / 1e8;
   assert.ok(Math.abs(w.ledger.unpaidHnt - unpaid) < 1e-12);

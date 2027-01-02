@@ -338,9 +338,9 @@ def check(browser, base, w, h):
         return {name: L.name, board: L.board, closed: L.run.closed, same: JSON.stringify(again) === JSON.stringify(L.run), rows: L.run.ledger.map(r => [r.start, r.grant, r.ready, r.end, r.open]), invented: L.invented}; })()""")
     assert want["same"] and not want["invented"] and want["closed"] is not None, want
     expect(find("#ledgerhead")).to_have_text(f"Why {want['name']} missed a morning payment")
-    expect(find("#startledger tbody tr")).to_have_count(14)
+    expect(find("#startledger tbody tr")).to_have_count(want["closed"] + 2)
     kinds = page.evaluate("[...document.querySelectorAll('#startledger tbody tr')].map(r => r.className)")
-    assert kinds == [""] * want["closed"] + ["missed"] + ["unpaid"] * (13 - want["closed"]), kinds
+    assert kinds == [""] * want["closed"] + ["missed", "unpaid"], kinds
     usd = lambda v: ("−" if v < 0 else "") + f"${abs(v):,.2f}"
     lines = [" ".join(t.split()) for t in find("#startledger tbody tr").all_inner_texts()]
     for n, (start, grant, ready, end, opened) in enumerate(want["rows"]):
@@ -348,7 +348,7 @@ def check(browser, base, w, h):
         assert (usd(ready) in lines[n] and usd(end) in lines[n] and "covers it" in lines[n]) if opened else "Could not pay." in lines[n], lines[n]
     missed = text(page, "#startmissed")
     assert "Could not pay." in missed and "short of the $1.25 cost. The site closes." in missed, missed
-    assert all("Closed. Instalment not paid." in line for line in lines[want["closed"] + 1:])
+    assert f"Closed. {13 - want['closed']} instalments not paid." in lines[want["closed"] + 1], lines[-1]
     marked = page.evaluate("(() => { const s = getComputedStyle(document.querySelector('#startmissed')); return [s.backgroundColor, getComputedStyle(document.querySelector('#startledger tbody tr')).backgroundColor]; })()")
     assert marked[0] != marked[1], "the missed morning is marked in colour as well as in words"
     find("#startledger").scroll_into_view_if_needed()
