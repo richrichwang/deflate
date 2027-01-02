@@ -235,7 +235,7 @@
       '<p class="kicker">Geography</p><h1 id="geoOffTitle">The example region is not available</h1>' +
       '<p class="geoLede">' + esc(why) + ' Nothing is drawn, so no figure can be mistaken for a real one.</p>' +
       '<p class="geoLede">The rest of Deflate does not need this file. <a class="link" href="#draft">Open the Challenge</a> or <a class="link" href="findings.html">read the Findings</a>.</p>' +
-      '<p class="muted">No location data has been read for Deflate. When it is, this screen needs a new, reviewed file before it shows anything.</p></section>';
+      '<p class="muted">This screen has never shown real location data. Showing any would need a new, reviewed file first.</p></section>';
   }
 
   // Corners of one hexagon, pointy side up.
@@ -262,7 +262,7 @@
         '<h1>Few gaps can still mean a lot of traffic</h1>' +
         '<p class="geoLede">' + (hit ? 'In this invented region, cell <b>' + hit.id + '</b> is ' + ordinal(hit.count.rank) + ' of ' + hit.count.of + ' by sites with a reporting gap and ' +
           ordinal(hit.share.rank) + ' by the share of its traffic those sites carried. ' : 'Count the reporting gaps in each cell, then ask how much traffic sat behind them. ') +
-        '<span class="geoMore">Switch the metric and the ranking moves. No real location data has been read for Deflate, so this is a made-up region on an abstract grid.</span></p></div>';
+        '<span class="geoMore">Switch the metric and the ranking moves. Nothing on this screen comes from real location data, so this is a made-up region on an abstract grid.</span></p></div>';
     }
 
     function controls() {

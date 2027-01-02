@@ -284,6 +284,11 @@ Richard signed the three checks at a terminal and asked for the join to be run o
 - **Faults the existing tests caught on the way.** The link to the replay had moved off the Challenge's first screen, the second row of the funding results fell below the first phone screen, and the budget buttons were too narrow for a thumb. All three were put right and those tests were not changed.
 - **Acceptance after this change:** 32 of 32 steps pass: 403 JavaScript tests, 104 geography tests and the five browser tests. All fourteen screenshots in `docs/screenshots/` were retaken from this build.
 
+## A wrong sentence on Regions (January 1, 2027)
+
+- **The fault.** Regions said that no real location data had been read for Deflate. That stopped being true when 29 real days of heartbeats were read, as counts only. The sentence and the matching error message now say what is true of the screen: nothing on it comes from real location data. The region is still invented and every label still says so.
+- **Acceptance after this change:** 32 of 32 steps pass: 403 JavaScript tests, 104 geography tests and the five browser tests. Pictures 09 and 14 were retaken.
+
 ## Not checked
 
 - Why the Challenge browser test failed once (see above). It may be a timing fault in the test or a rare fault in the grant box; neither was shown.
