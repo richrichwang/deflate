@@ -387,7 +387,7 @@
         funded + ' of the ' + grants.length + ' sites get a grant and the largest is ' + Math.max(...grants) + ' HNT. The tick marks the even ' + each + ' HNT.'
       : state.pick === 'plan' ? (last ? 'No price was recorded for ' + day(before(w.dates[0])) + ', so this board still shows the plan sized for ' + token(d.planningPrice) + '. ' : '') + 'Plan: each site gets the whole HNT its traffic on these ' + d.fundedDays + ' days says it needs to stay open at a ' + token(d.planningPrice) +
         ' token. Left-over HNT goes to the sites with least. The tick marks the even ' + each + ' HNT.'
-      : 'Each tile is one hotspot and the traffic it carried in ' + d.fundedDays + ' days. Choose above to hand out the ' + d.budgetHnt + ' HNT.';
+      : 'Each row is one hotspot and the traffic it carried in ' + d.fundedDays + ' days. Choose above to hand out the ' + d.budgetHnt + ' HNT.';
     return '<div class="startboard panel' + (state.pick ? ' ' + state.pick : ' traffic') + '" id="startboard"><div class="boardcap"><b>' + esc(w.board.name) + '</b><span>' + w.board.sites.length + ' hotspots · recorded traffic, ' + when + '</span>' +
       '<span class="bunit">' + (grants ? 'Bars and bold figures: HNT' : 'Bars: traffic in ' + d.fundedDays + ' days, one scale') + '</span></div>' +
       '<ol class="tiles" aria-label="' + (grants ? 'Grant for each site in HNT' : 'The ' + w.board.sites.length + ' sites') + '">' + tiles + '</ol>' +
@@ -544,7 +544,10 @@
       else rows.push('<tr class="missed" id="startmissed">' + head(r.day) + cell('Cash at start', usd(r.start)) + cell('Instalment', '+' + usd(r.grant)) +
         '<td colspan="4" class="why" data-label="Check against ' + cost + '"><strong>Could not pay.</strong> ' + usd(r.ready) + ' is ' + usd(d.dailyCostUsd - r.ready) + ' short of the ' + cost + ' cost. The site closes.</td></tr>');
     }
-    for (let i = L.run.closed + 1; i < n; i++) rows.push('<tr class="unpaid">' + head(i) + '<td colspan="6" class="why" data-label="Site closed">Closed. Instalment not paid.</td></tr>');
+    // The mornings after the closure are all the same, so they share one row that counts them.
+    const closed = L.run.closed + 1, left = n - closed;
+    if (left > 0) rows.push('<tr class="unpaid"><th scope="row">' + when(closed) + (left > 1 ? ' to ' + when(n - 1) : '') + '</th><td colspan="7" class="why" data-label="Site closed">Closed. ' +
+      plural(left, 'instalment', 'instalments') + ' not paid.</td></tr>');
     const shut = L.run.closed, miss = L.run.ledger[shut], later = n - shut - 1;
     const who = L.invented ? 'The invented site' : esc(L.name);
     return '<section class="startledger" id="startledger" aria-labelledby="ledgerhead"><div class="stephead"><span class="kicker">' +

@@ -696,7 +696,7 @@
 
     function drawDay21() {
       var t = c.totals.cleanDay21, host = clear($('d21')), most = niceMax(Math.max(Math.abs(t.fundedDiffGb), Math.abs(t.weekThreeDiffGb), Math.abs(t.netDiffGb)));
-      var axis = el('div', {class: 'drow axis'}, [el('span'), el('span', {class: 'ax'}, [el('span', {text: MINUS + grouped(most, 0)}), el('span', {text: '0'}), el('span', {text: '+' + grouped(most, 0) + ' GB'})]), el('span')]);
+      var axis = el('div', {class: 'drow static axis'}, [el('span'), el('span', {class: 'ax'}, [el('span', {text: MINUS + grouped(most, 0)}), el('span', {text: '0'}), el('span', {text: '+' + grouped(most, 0) + ' GB'})]), el('span')]);
       host.appendChild(axis);
       [['Days 1 to ' + design.fundedDays, 'while grants are paid', t.fundedDiffGb], ['Days ' + derived.firstFollowUpDay + ' to ' + derived.windowDays, 'the week after', t.weekThreeDiffGb], ['Net, days 1 to ' + derived.windowDays, 'both together', t.netDiffGb]].forEach(function (r, i) {
         var row = el('div', {class: 'drow static' + (r[2] < 0 ? ' neg' : ' pos') + (i === 2 ? ' net' : '')}), rail = el('span', {class: 'rail'}), bar = el('i', {class: 'amt'});
